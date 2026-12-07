@@ -173,6 +173,9 @@
                 <button id="mode-capspunc" onclick="changeMode('capspunc')" class="px-3 py-1 rounded-lg text-sm md:text-base font-extrabold transition btn-bounce text-slate-700 hover:text-slate-950">
                     🔤 caps &amp; punctuation
                 </button>
+                <button id="mode-sentencestructure" onclick="changeMode('sentencestructure')" class="px-3 py-1 rounded-lg text-sm md:text-base font-extrabold transition btn-bounce text-slate-700 hover:text-slate-950">
+                    🧩 sentence structure
+                </button>
                 <button id="mode-mario" onclick="changeMode('mario')" class="px-3 py-1 rounded-lg text-sm md:text-base font-extrabold transition btn-bounce text-slate-700 hover:text-slate-950">
                     🍄 super mario
                 </button>
@@ -708,6 +711,230 @@
                         ✅ Check Answer 檢查答案
                     </button>
                     <button type="button" onclick="nextCapsPuncQuestion()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-base md:text-lg py-3 px-5 rounded-2xl btn-bounce">
+                        Next ▶
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5.75 SENTENCE STRUCTURE LEARNING & 24-QUESTION WORD ORDER GAME ('🧩 sentence structure') -->
+        <div id="sentencestructureContainer" class="hidden w-full h-full max-h-full bg-white rounded-3xl p-3 md:p-5 shadow-xl border-4 border-teal-200 flex flex-col justify-between gap-3 overflow-hidden">
+            <!-- Header & Sub-mode Tabs -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-teal-50 p-2.5 rounded-2xl border-2 border-teal-200 shrink-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="ss-tab-learn" onclick="switchSentenceStructureTab('learn')" class="px-3.5 py-2 rounded-xl text-sm md:text-base font-black transition btn-bounce bg-teal-600 text-white shadow-sm">
+                        📖 Learning Content (句子結構學習)
+                    </button>
+                    <button id="ss-tab-game" onclick="switchSentenceStructureTab('game')" class="px-3.5 py-2 rounded-xl text-sm md:text-base font-black transition btn-bounce bg-white text-slate-800 border border-teal-300 hover:bg-teal-50">
+                        🎮 Word Order Game (24 Questions)
+                    </button>
+                </div>
+                <div class="flex items-center gap-2.5 text-sm md:text-base font-extrabold text-teal-950">
+                    <span id="ssProgressBadge" class="bg-white border border-teal-300 px-3 py-1 rounded-xl">
+                        Question 1 / 24
+                    </span>
+                    <button onclick="resetSentenceStructureGame()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-3 py-1 rounded-xl shadow-sm btn-bounce lowercase">
+                        ↻ reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW A: LEARNING CONTENT (Color-Coded Sentence Patterns for SEN) -->
+            <div id="ssLearnView" class="flex-1 bg-teal-50/30 rounded-2xl p-3.5 md:p-4 border-2 border-teal-100 overflow-y-auto space-y-3.5">
+                <!-- Objective Banner -->
+                <div class="bg-teal-600 text-white rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm">
+                    <div class="space-y-1">
+                        <p class="text-base md:text-lg font-black">
+                            🧩 Sentence Structure: Put the words in the correct order. (按正確的順序排列單詞)
+                        </p>
+                        <p class="text-sm font-bold text-teal-100">
+                            Follow the colour blocks: Starter (開頭) ➔ Action Verb (動作) ➔ Object / Place (物件/位置) ➔ End Mark (標點)
+                        </p>
+                    </div>
+                    <button type="button" onclick="speak('Let us learn sentence structure. Pattern 1: May I, plus action verb, plus object, plus question mark. Pattern 2: Please, plus action verb, plus object, plus full stop. Pattern 3: Subject, plus verb, plus object. Pattern 4: Tableware, plus go or goes, plus on the left or on the right, of the plate.')" class="bg-white hover:bg-teal-50 text-teal-900 text-sm md:text-base font-black px-4 py-2 rounded-xl shadow btn-bounce shrink-0 lowercase">
+                        🔊 listen guide
+                    </button>
+                </div>
+
+                <!-- 4 Visual Sentence Structure Pattern Cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                    <!-- Pattern 1: Polite Questions (May I ... ?) -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-indigo-300 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-base md:text-lg font-black text-indigo-950">1. Polite Questions 禮貌提問 (May I ... ?)</span>
+                            <button type="button" onclick="speak('May I take your order? May I set the table? May I clean the table?')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 px-3 py-1 rounded-lg text-sm font-black btn-bounce">🔊</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 text-sm md:text-base font-black">
+                            <span class="bg-amber-200 text-amber-950 border-2 border-amber-400 px-3 py-1.5 rounded-xl">1. May I</span>
+                            <span class="text-slate-400">+</span>
+                            <span class="bg-emerald-200 text-emerald-950 border-2 border-emerald-400 px-3 py-1.5 rounded-xl">2. Action Verb 動作</span>
+                            <span class="text-slate-400">+</span>
+                            <span class="bg-sky-200 text-sky-950 border-2 border-sky-400 px-3 py-1.5 rounded-xl">3. Object 物件</span>
+                            <span class="text-slate-400">+</span>
+                            <span class="bg-rose-200 text-rose-950 border-2 border-rose-400 px-3 py-1.5 rounded-xl">4. ?</span>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-1.5 text-sm md:text-base font-bold text-slate-800">
+                            <div class="flex items-center justify-between">
+                                <span>• <b class="text-amber-700">May I</b> <b class="text-emerald-700">take</b> <b class="text-sky-700">your order</b> <b class="text-rose-600">?</b></span>
+                                <button type="button" onclick="speak('May I take your order?')" class="text-indigo-600 font-black px-2">🔊</button>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>• <b class="text-amber-700">May I</b> <b class="text-emerald-700">set</b> <b class="text-sky-700">the table</b> <b class="text-rose-600">?</b></span>
+                                <button type="button" onclick="speak('May I set the table?')" class="text-indigo-600 font-black px-2">🔊</button>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>• <b class="text-amber-700">May I</b> <b class="text-emerald-700">take away</b> <b class="text-sky-700">the dirty cutlery</b> <b class="text-rose-600">?</b></span>
+                                <button type="button" onclick="speak('May I take away the dirty cutlery?')" class="text-indigo-600 font-black px-2">🔊</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pattern 2: Polite Requests (Please ... .) -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-emerald-300 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-base md:text-lg font-black text-emerald-950">2. Polite Instructions 禮貌指令 (Please ... .)</span>
+                            <button type="button" onclick="speak('Please set the table. Please wipe the table. Please collect the dirty cutlery.')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-3 py-1 rounded-lg text-sm font-black btn-bounce">🔊</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 text-sm md:text-base font-black">
+                            <span class="bg-amber-200 text-amber-950 border-2 border-amber-400 px-3 py-1.5 rounded-xl">1. Please</span>
+                            <span class="text-slate-400">+</span>
+                            <span class="bg-emerald-200 text-emerald-950 border-2 border-emerald-400 px-3 py-1.5 rounded-xl">2. Action Verb 動作</span>
+                            <span class="text-slate-400">+</span>
+                            <span class="bg-sky-200 text-sky-950 border-2 border-sky-400 px-3 py-1.5 rounded-xl">3. Object 物件</span>
+                            <span class="text-slate-400">+</span>
+                            <span class="bg-rose-200 text-rose-950 border-2 border-rose-400 px-3 py-1.5 rounded-xl">4. .</span>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-1.5 text-sm md:text-base font-bold text-slate-800">
+                            <div class="flex items-center justify-between">
+                                <span>• <b class="text-amber-700">Please</b> <b class="text-emerald-700">wipe</b> <b class="text-sky-700">the table</b> <b class="text-rose-600">.</b></span>
+                                <button type="button" onclick="speak('Please wipe the table.')" class="text-emerald-700 font-black px-2">🔊</button>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>• <b class="text-amber-700">Please</b> <b class="text-emerald-700">collect</b> <b class="text-sky-700">the dirty cutlery</b> <b class="text-rose-600">.</b></span>
+                                <button type="button" onclick="speak('Please collect the dirty cutlery.')" class="text-emerald-700 font-black px-2">🔊</button>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>• <b class="text-amber-700">Please</b> <b class="text-emerald-700">reserve</b> <b class="text-sky-700">a table on Monday</b> <b class="text-rose-600">.</b></span>
+                                <button type="button" onclick="speak('Please reserve a table on Monday.')" class="text-emerald-700 font-black px-2">🔊</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pattern 3: Job Duty Statements (Subject + Verb + Object .) -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-base md:text-lg font-black text-amber-950">3. Job Duty Statements 職責句子 (主語 + 動詞 + 賓語)</span>
+                            <button type="button" onclick="speak('A host welcomes customers. A waiter takes orders. A busser cleans the tables.')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-1 rounded-lg text-sm font-black btn-bounce">🔊</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 text-sm md:text-base font-black">
+                            <span class="bg-purple-200 text-purple-950 border-2 border-purple-400 px-3 py-1.5 rounded-xl">1. Person 主語</span>
+                            <span class="text-slate-400">+</span>
+                            <span class="bg-emerald-200 text-emerald-950 border-2 border-emerald-400 px-3 py-1.5 rounded-xl">2. Verb 動詞</span>
+                            <span class="text-slate-400">+</span>
+                            <span class="bg-sky-200 text-sky-950 border-2 border-sky-400 px-3 py-1.5 rounded-xl">3. Object 賓語</span>
+                            <span class="text-slate-400">+</span>
+                            <span class="bg-rose-200 text-rose-950 border-2 border-rose-400 px-3 py-1.5 rounded-xl">4. .</span>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-1.5 text-sm md:text-base font-bold text-slate-800">
+                            <div class="flex items-center justify-between">
+                                <span>• <b class="text-purple-700">A host</b> <b class="text-emerald-700">welcomes</b> <b class="text-sky-700">customers</b> <b class="text-rose-600">.</b></span>
+                                <button type="button" onclick="speak('A host welcomes customers.')" class="text-amber-700 font-black px-2">🔊</button>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>• <b class="text-purple-700">A waiter</b> <b class="text-emerald-700">brings</b> <b class="text-sky-700">food and drinks</b> <b class="text-rose-600">.</b></span>
+                                <button type="button" onclick="speak('A waiter brings food and drinks.')" class="text-amber-700 font-black px-2">🔊</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pattern 4: Table Setting Positions -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-sky-300 shadow-sm flex flex-col justify-between gap-2.5">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base md:text-lg font-black text-sky-950">4. Table Setting Positions 餐具擺放位置</span>
+                                <button type="button" onclick="speak('Forks go on the left of the plate. Knives go on the right of the plate.')" class="bg-sky-100 hover:bg-sky-200 text-sky-900 px-3 py-1 rounded-lg text-sm font-black btn-bounce">🔊</button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 text-sm md:text-base font-black">
+                                <span class="bg-purple-200 text-purple-950 border-2 border-purple-400 px-2.5 py-1 rounded-xl">1. Item</span>
+                                <span class="bg-emerald-200 text-emerald-950 border-2 border-emerald-400 px-2.5 py-1 rounded-xl">2. go/goes</span>
+                                <span class="bg-amber-200 text-amber-950 border-2 border-amber-400 px-2.5 py-1 rounded-xl">3. on the left/right</span>
+                                <span class="bg-sky-200 text-sky-950 border-2 border-sky-400 px-2.5 py-1 rounded-xl">4. of the plate .</span>
+                            </div>
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200 text-sm md:text-base font-bold text-slate-800">
+                                • <b class="text-purple-700">Forks</b> <b class="text-emerald-700">go</b> <b class="text-amber-700">on the left</b> <b class="text-sky-700">of the plate</b> <b class="text-rose-600">.</b>
+                            </div>
+                        </div>
+                        <button type="button" onclick="switchSentenceStructureTab('game')" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-black text-lg md:text-xl py-2.5 px-4 rounded-2xl shadow btn-bounce flex items-center justify-center gap-2">
+                            🎮 Start 24-Question Word Order Game 開始排句練習 ➔
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW B: WORKSHEET-STYLE WORD ORDER GAME (24 Questions) -->
+            <div id="ssGameView" class="hidden flex-1 bg-slate-50 rounded-2xl p-3.5 md:p-4 border-2 border-slate-200 flex flex-col justify-between gap-2.5 overflow-y-auto">
+                <!-- Worksheet Instruction Banner -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 md:p-3 rounded-2xl border border-slate-200 shadow-sm shrink-0">
+                    <div>
+                        <span class="text-base md:text-lg font-black text-slate-900 block">
+                            Put the words in the correct order. 按正確的順序排列單詞。
+                        </span>
+                        <span id="ssPatternTag" class="inline-block bg-teal-100 text-teal-900 text-xs md:text-sm font-extrabold px-2.5 py-0.5 rounded-lg mt-0.5">
+                            Pattern: Polite Question (May I ... ?)
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="speakSentenceStructureHint()" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-extrabold text-sm md:text-base px-3.5 py-2 rounded-xl btn-bounce lowercase">
+                            🔊 listen sentence
+                        </button>
+                        <button type="button" onclick="useSentenceStructureHint()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-sm md:text-base px-3.5 py-2 rounded-xl btn-bounce lowercase">
+                            💡 next word
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Worksheet Puzzle Card -->
+                <div id="ssQuestionCard" class="flex-1 bg-white rounded-3xl p-3.5 md:p-5 border-2 border-teal-300 shadow-inner flex flex-col items-center justify-center gap-3.5 min-h-[210px]">
+                    
+                    <!-- Worksheet Rounded Box showing Shuffled Word Chunks separated by "/" -->
+                    <div class="w-full max-w-4xl flex flex-col items-center gap-1.5">
+                        <span class="text-xs md:text-sm font-extrabold text-slate-500 uppercase tracking-wider">
+                            Tap word chunks below in the right order (點擊下方詞語卡排成句子):
+                        </span>
+                        <div id="ssWordBankBox" class="w-full bg-slate-50 border-2 border-slate-400 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-center gap-2 md:gap-2.5 min-h-[68px]">
+                            <!-- Shuffled chunk buttons separated by "/" -->
+                        </div>
+                    </div>
+
+                    <!-- Worksheet Numbered Answer Line Tray -->
+                    <div class="w-full max-w-4xl flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between px-1">
+                            <span id="ssQuestionNumberLabel" class="text-xl md:text-2xl font-black text-slate-800">
+                                1. Your sentence (你的句子):
+                            </span>
+                            <button type="button" onclick="clearSentenceStructureSelection()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs md:text-sm font-extrabold px-3 py-1 rounded-xl btn-bounce lowercase">
+                                ⌫ clear all
+                            </button>
+                        </div>
+                        <div id="ssAnswerTray" class="w-full min-h-[72px] bg-teal-50/70 border-b-4 border-slate-800 rounded-t-2xl px-3.5 py-2.5 flex flex-wrap items-center gap-2">
+                            <!-- Selected ordered chunks appear here -->
+                        </div>
+                    </div>
+
+                    <div id="ssFeedbackBanner" class="text-sm md:text-base font-bold text-slate-600 text-center bg-slate-50 px-5 py-1.5 rounded-full border border-slate-200">
+                        💡 Tap a word chunk from the top box to place it on the line! (Tap a placed tile to remove it.)
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation & Check Answer Bar -->
+                <div class="flex items-center justify-between gap-3 shrink-0">
+                    <button type="button" onclick="prevSentenceStructureQuestion()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-base md:text-lg py-3 px-5 rounded-2xl btn-bounce">
+                        ◀ Prev
+                    </button>
+                    <button id="ssCheckBtn" type="button" onclick="checkSentenceStructureAnswer()" class="flex-1 max-w-lg bg-teal-600 hover:bg-teal-700 text-white font-black text-xl md:text-2xl py-3.5 px-6 rounded-2xl shadow-md btn-bounce">
+                        ✅ Check Answer 檢查答案
+                    </button>
+                    <button type="button" onclick="nextSentenceStructureQuestion()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-base md:text-lg py-3 px-5 rounded-2xl btn-bounce">
                         Next ▶
                     </button>
                 </div>
@@ -1346,7 +1573,7 @@
                 playSFX('coin');
             } else if (state.mode === 'flashcards') {
                 renderFlashcards();
-            } else if (state.mode === 'reading' || state.mode === 'counting' || state.mode === 'grammar' || state.mode === 'capspunc') {
+            } else if (['reading', 'counting', 'grammar', 'capspunc', 'sentencestructure'].includes(state.mode)) {
                 playSFX('coin');
             } else {
                 restartGame();
@@ -1358,7 +1585,7 @@
             updateTopBarUI();
             stopListenAllFlashcards();
 
-            ['gameCard', 'flashcardsContainer', 'readingContainer', 'countingContainer', 'grammarContainer', 'capspuncContainer', 'marioContainer'].forEach(id => {
+            ['gameCard', 'flashcardsContainer', 'readingContainer', 'countingContainer', 'grammarContainer', 'capspuncContainer', 'sentencestructureContainer', 'marioContainer'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.add('hidden');
             });
@@ -1393,6 +1620,10 @@
                 stopMarioGame();
                 document.getElementById('capspuncContainer').classList.remove('hidden');
                 initCapsPuncMode();
+            } else if (mode === 'sentencestructure') {
+                stopMarioGame();
+                document.getElementById('sentencestructureContainer').classList.remove('hidden');
+                initSentenceStructureMode();
             } else {
                 stopMarioGame();
                 document.getElementById('gameCard').classList.remove('hidden');
@@ -1408,7 +1639,7 @@
                 initCountingMode();
             } else if (state.mode === 'grammar') {
                 initGrammarMode();
-            } else if (!['mario', 'flashcards', 'reading', 'capspunc'].includes(state.mode)) {
+            } else if (!['mario', 'flashcards', 'reading', 'capspunc', 'sentencestructure'].includes(state.mode)) {
                 restartGame();
             }
         }
@@ -1431,7 +1662,7 @@
                 }
             });
 
-            ['flashcards', 'reading', 'blank', 'matching', 'listening', 'counting', 'grammar', 'capspunc', 'mario'].forEach(m => {
+            ['flashcards', 'reading', 'blank', 'matching', 'listening', 'counting', 'grammar', 'capspunc', 'sentencestructure', 'mario'].forEach(m => {
                 const btn = document.getElementById(`mode-${m}`);
                 if (btn) {
                     btn.className = state.mode === m
@@ -1663,6 +1894,7 @@
             else if (state.mode === 'counting') initCountingMode();
             else if (state.mode === 'grammar') initGrammarMode();
             else if (state.mode === 'capspunc') resetCapsPuncGame();
+            else if (state.mode === 'sentencestructure') resetSentenceStructureGame();
             else restartGame();
         }
 
@@ -2816,6 +3048,431 @@
         }
 
         /* =====================================================================
+           5G. SENTENCE STRUCTURE LEARNING & 24-QUESTION WORD ORDER BANK ('🧩 sentence structure')
+        ===================================================================== */
+        const SENTENCE_STRUCTURE_QUESTIONS = [
+            /* --- 5 Exact Worksheet Questions from image_64bf5c.png --- */
+            {
+                id: 1,
+                pattern: "Polite Question (May I ... ?)",
+                scrambled: ["your order", "May I", "take", "?"],
+                answer: ["May I", "take", "your order", "?"],
+                fullSentence: "May I take your order?"
+            },
+            {
+                id: 2,
+                pattern: "Polite Question (May I ... ?)",
+                scrambled: ["the", "set", "May I", "table", "?"],
+                answer: ["May I", "set", "the", "table", "?"],
+                fullSentence: "May I set the table?"
+            },
+            {
+                id: 3,
+                pattern: "Polite Question (May I ... ?)",
+                scrambled: ["the food", "bring you", "May I", "?"],
+                answer: ["May I", "bring you", "the food", "?"],
+                fullSentence: "May I bring you the food?"
+            },
+            {
+                id: 4,
+                pattern: "Polite Question (May I ... ?)",
+                scrambled: ["clean", "the table", "May I", "?"],
+                answer: ["May I", "clean", "the table", "?"],
+                fullSentence: "May I clean the table?"
+            },
+            {
+                id: 5,
+                pattern: "Polite Question (May I ... ?)",
+                scrambled: ["take away", "the dirty", "May I", "cutlery", "?"],
+                answer: ["May I", "take away", "the dirty", "cutlery", "?"],
+                fullSentence: "May I take away the dirty cutlery?"
+            },
+            /* --- Additional 19 Unit 2 Sentence Structure Questions (Total = 24) --- */
+            {
+                id: 6,
+                pattern: "Polite Question (May I ... ?)",
+                scrambled: ["clear", "May I", "the plates", "?"],
+                answer: ["May I", "clear", "the plates", "?"],
+                fullSentence: "May I clear the plates?"
+            },
+            {
+                id: 7,
+                pattern: "Polite Question (May I ... ?)",
+                scrambled: ["you", "May I", "help", "?"],
+                answer: ["May I", "help", "you", "?"],
+                fullSentence: "May I help you?"
+            },
+            {
+                id: 8,
+                pattern: "Polite Question (May I ... ?)",
+                scrambled: ["the menu", "May I", "bring", "?"],
+                answer: ["May I", "bring", "the menu", "?"],
+                fullSentence: "May I bring the menu?"
+            },
+            {
+                id: 9,
+                pattern: "Polite Question (May I ... ?)",
+                scrambled: ["two glasses", "May I", "have", "?"],
+                answer: ["May I", "have", "two glasses", "?"],
+                fullSentence: "May I have two glasses?"
+            },
+            {
+                id: 10,
+                pattern: "Polite Question (May I ... ?)",
+                scrambled: ["wipe", "the table", "May I", "now", "?"],
+                answer: ["May I", "wipe", "the table", "now", "?"],
+                fullSentence: "May I wipe the table now?"
+            },
+            {
+                id: 11,
+                pattern: "Polite Instruction (Please ... .)",
+                scrambled: ["the table", "Please", "set", "."],
+                answer: ["Please", "set", "the table", "."],
+                fullSentence: "Please set the table."
+            },
+            {
+                id: 12,
+                pattern: "Polite Instruction (Please ... .)",
+                scrambled: ["wipe", "Please", "the tables", "."],
+                answer: ["Please", "wipe", "the tables", "."],
+                fullSentence: "Please wipe the tables."
+            },
+            {
+                id: 13,
+                pattern: "Polite Instruction (Please ... .)",
+                scrambled: ["the dirty", "Please", "collect", "cutlery", "."],
+                answer: ["Please", "collect", "the dirty", "cutlery", "."],
+                fullSentence: "Please collect the dirty cutlery."
+            },
+            {
+                id: 14,
+                pattern: "Polite Instruction (Please ... .)",
+                scrambled: ["wash", "Please", "the dishes", "."],
+                answer: ["Please", "wash", "the dishes", "."],
+                fullSentence: "Please wash the dishes."
+            },
+            {
+                id: 15,
+                pattern: "Polite Instruction (Please ... .)",
+                scrambled: ["a table", "Please", "reserve", "on Monday", "."],
+                answer: ["Please", "reserve", "a table", "on Monday", "."],
+                fullSentence: "Please reserve a table on Monday."
+            },
+            {
+                id: 16,
+                pattern: "Job Duty Statement (Subject + Verb + Object)",
+                scrambled: ["welcomes", "A host", "customers", "."],
+                answer: ["A host", "welcomes", "customers", "."],
+                fullSentence: "A host welcomes customers."
+            },
+            {
+                id: 17,
+                pattern: "Job Duty Statement (Subject + Verb + Object)",
+                scrambled: ["gives", "A host", "menus", "."],
+                answer: ["A host", "gives", "menus", "."],
+                fullSentence: "A host gives menus."
+            },
+            {
+                id: 18,
+                pattern: "Job Duty Statement (Subject + Verb + Object)",
+                scrambled: ["takes", "A waiter", "orders", "."],
+                answer: ["A waiter", "takes", "orders", "."],
+                fullSentence: "A waiter takes orders."
+            },
+            {
+                id: 19,
+                pattern: "Job Duty Statement (Subject + Verb + Object)",
+                scrambled: ["food and drinks", "A waiter", "brings", "."],
+                answer: ["A waiter", "brings", "food and drinks", "."],
+                fullSentence: "A waiter brings food and drinks."
+            },
+            {
+                id: 20,
+                pattern: "Job Duty Statement (Subject + Verb + Object)",
+                scrambled: ["cleans", "A busser", "the tables", "."],
+                answer: ["A busser", "cleans", "the tables", "."],
+                fullSentence: "A busser cleans the tables."
+            },
+            {
+                id: 21,
+                pattern: "Table Setting Position (on the left / on the right)",
+                scrambled: ["on the left", "Forks", "go", "of the plate", "."],
+                answer: ["Forks", "go", "on the left", "of the plate", "."],
+                fullSentence: "Forks go on the left of the plate."
+            },
+            {
+                id: 22,
+                pattern: "Table Setting Position (on the left / on the right)",
+                scrambled: ["on the right", "Knives", "go", "of the plate", "."],
+                answer: ["Knives", "go", "on the right", "of the plate", "."],
+                fullSentence: "Knives go on the right of the plate."
+            },
+            {
+                id: 23,
+                pattern: "Table Setting Position (on the left / on the right)",
+                scrambled: ["on the left", "Napkin", "goes", "of the plate", "."],
+                answer: ["Napkin", "goes", "on the left", "of the plate", "."],
+                fullSentence: "Napkin goes on the left of the plate."
+            },
+            {
+                id: 24,
+                pattern: "Dining Status Statement",
+                scrambled: ["clean", "The table", "is", "and ready", "."],
+                answer: ["The table", "is", "clean", "and ready", "."],
+                fullSentence: "The table is clean and ready."
+            }
+        ];
+
+        let ssCurrentIndex = 0;
+        let ssSelectedIndices = [];
+        let ssSolvedSet = new Set();
+        let ssLocked = false;
+
+        function initSentenceStructureMode() {
+            switchSentenceStructureTab('learn');
+            updateSentenceStructureProgress();
+        }
+
+        function switchSentenceStructureTab(tab) {
+            const tabLearn = document.getElementById('ss-tab-learn');
+            const tabGame = document.getElementById('ss-tab-game');
+            const viewLearn = document.getElementById('ssLearnView');
+            const viewGame = document.getElementById('ssGameView');
+
+            if (tab === 'learn') {
+                tabLearn.className = "px-3.5 py-2 rounded-xl text-sm md:text-base font-black transition btn-bounce bg-teal-600 text-white shadow-sm";
+                tabGame.className = "px-3.5 py-2 rounded-xl text-sm md:text-base font-black transition btn-bounce bg-white text-slate-800 border border-teal-300 hover:bg-teal-50";
+                viewLearn.classList.remove('hidden');
+                viewGame.classList.add('hidden');
+            } else {
+                tabGame.className = "px-3.5 py-2 rounded-xl text-sm md:text-base font-black transition btn-bounce bg-indigo-600 text-white shadow-sm";
+                tabLearn.className = "px-3.5 py-2 rounded-xl text-sm md:text-base font-black transition btn-bounce bg-white text-slate-800 border border-teal-300 hover:bg-teal-50";
+                viewGame.classList.remove('hidden');
+                viewLearn.classList.add('hidden');
+                renderSentenceStructureQuestion();
+            }
+        }
+
+        function updateSentenceStructureProgress() {
+            const badge = document.getElementById('ssProgressBadge');
+            if (badge) {
+                badge.innerText = `Question ${ssCurrentIndex + 1} / ${SENTENCE_STRUCTURE_QUESTIONS.length} (${ssSolvedSet.size} solved)`;
+            }
+            document.getElementById('progressBar').style.width = `${(ssSolvedSet.size / SENTENCE_STRUCTURE_QUESTIONS.length) * 100}%`;
+        }
+
+        function resetSentenceStructureGame() {
+            ssCurrentIndex = 0;
+            ssSolvedSet.clear();
+            ssSelectedIndices = [];
+            ssLocked = false;
+            renderSentenceStructureQuestion();
+            updateSentenceStructureProgress();
+            playSFX('coin');
+        }
+
+        function speakSentenceStructureHint() {
+            const q = SENTENCE_STRUCTURE_QUESTIONS[ssCurrentIndex];
+            if (q) speak(q.fullSentence);
+        }
+
+        function prevSentenceStructureQuestion() {
+            ssCurrentIndex = (ssCurrentIndex - 1 + SENTENCE_STRUCTURE_QUESTIONS.length) % SENTENCE_STRUCTURE_QUESTIONS.length;
+            ssSelectedIndices = [];
+            ssLocked = false;
+            renderSentenceStructureQuestion();
+        }
+
+        function nextSentenceStructureQuestion() {
+            ssCurrentIndex = (ssCurrentIndex + 1) % SENTENCE_STRUCTURE_QUESTIONS.length;
+            ssSelectedIndices = [];
+            ssLocked = false;
+            renderSentenceStructureQuestion();
+        }
+
+        function clearSentenceStructureSelection() {
+            if (ssLocked) return;
+            ssSelectedIndices = [];
+            playSFX('coin');
+            renderSentenceStructureQuestion();
+        }
+
+        function toggleSentenceStructureChunk(scrambledIdx) {
+            if (ssLocked) return;
+            const pos = ssSelectedIndices.indexOf(scrambledIdx);
+            if (pos !== -1) {
+                ssSelectedIndices.splice(pos, 1);
+            } else {
+                ssSelectedIndices.push(scrambledIdx);
+                const q = SENTENCE_STRUCTURE_QUESTIONS[ssCurrentIndex];
+                const chunkText = q.scrambled[scrambledIdx];
+                if (chunkText !== '?' && chunkText !== '.') {
+                    speak(chunkText);
+                }
+            }
+            playSFX('coin');
+            renderSentenceStructureQuestion();
+        }
+
+        function useSentenceStructureHint() {
+            if (ssLocked) return;
+            const q = SENTENCE_STRUCTURE_QUESTIONS[ssCurrentIndex];
+            if (!q) return;
+
+            // Keep any correct prefix the student already placed, then append the next expected chunk
+            let validPrefix = [];
+            for (let i = 0; i < ssSelectedIndices.length; i++) {
+                const chosenWord = q.scrambled[ssSelectedIndices[i]];
+                if (chosenWord === q.answer[i]) {
+                    validPrefix.push(ssSelectedIndices[i]);
+                } else {
+                    break;
+                }
+            }
+
+            if (validPrefix.length < q.answer.length) {
+                const neededWord = q.answer[validPrefix.length];
+                const nextIdx = q.scrambled.findIndex((w, idx) => w === neededWord && !validPrefix.includes(idx));
+                if (nextIdx !== -1) {
+                    validPrefix.push(nextIdx);
+                    ssSelectedIndices = validPrefix;
+                    playSFX('coin');
+                    if (neededWord !== '?' && neededWord !== '.') speak(neededWord);
+                    renderSentenceStructureQuestion();
+                }
+            }
+        }
+
+        function renderSentenceStructureQuestion() {
+            const q = SENTENCE_STRUCTURE_QUESTIONS[ssCurrentIndex];
+            if (!q) return;
+            updateSentenceStructureProgress();
+
+            const patternTag = document.getElementById('ssPatternTag');
+            const numLabel = document.getElementById('ssQuestionNumberLabel');
+            const bankBox = document.getElementById('ssWordBankBox');
+            const answerTray = document.getElementById('ssAnswerTray');
+            const feedbackBanner = document.getElementById('ssFeedbackBanner');
+
+            if (patternTag) patternTag.innerText = `Pattern: ${q.pattern}`;
+            if (numLabel) numLabel.innerText = `${q.id}. Your sentence (你的句子):`;
+            if (feedbackBanner) {
+                feedbackBanner.innerText = "💡 Tap word chunks in order from the box above! (Tap a placed chunk to remove it.)";
+                feedbackBanner.className = "text-sm md:text-base font-bold text-slate-600 text-center bg-slate-50 px-5 py-1.5 rounded-full border border-slate-200";
+            }
+
+            if (bankBox) {
+                bankBox.innerHTML = '';
+                q.scrambled.forEach((chunk, idx) => {
+                    const isUsed = ssSelectedIndices.includes(idx);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = isUsed;
+                    btn.className = isUsed
+                        ? "px-3.5 py-2 rounded-xl text-xl md:text-2xl font-black bg-slate-200 text-slate-400 border-2 border-dashed border-slate-300 cursor-default"
+                        : "px-4 py-2 rounded-xl text-xl md:text-2xl font-black bg-white hover:bg-amber-50 text-slate-900 border-2 border-slate-400 hover:border-teal-600 shadow-sm btn-bounce";
+                    btn.innerText = chunk;
+                    btn.onclick = () => toggleSentenceStructureChunk(idx);
+                    bankBox.appendChild(btn);
+
+                    if (idx < q.scrambled.length - 1) {
+                        const slash = document.createElement('span');
+                        slash.className = "text-2xl md:text-3xl font-black text-slate-400 select-none";
+                        slash.innerText = "/";
+                        bankBox.appendChild(slash);
+                    }
+                });
+            }
+
+            if (answerTray) {
+                answerTray.innerHTML = '';
+                if (ssSelectedIndices.length === 0) {
+                    const placeholder = document.createElement('span');
+                    placeholder.className = "text-lg md:text-xl font-bold text-slate-400 italic";
+                    placeholder.innerText = "Tap the first word chunk above (e.g., May I / Please / A host)...";
+                    answerTray.appendChild(placeholder);
+                } else {
+                    ssSelectedIndices.forEach((scrambledIdx, orderPos) => {
+                        const chunk = q.scrambled[scrambledIdx];
+                        const chip = document.createElement('button');
+                        chip.type = 'button';
+                        chip.id = `ss-tray-chip-${orderPos}`;
+                        chip.className = "px-4 py-2 rounded-xl text-xl md:text-2xl font-black bg-teal-600 hover:bg-teal-700 text-white shadow-sm btn-bounce flex items-center gap-1.5";
+                        chip.innerHTML = `<span class="text-xs bg-teal-800 text-teal-100 px-1.5 py-0.5 rounded-md">${orderPos + 1}</span><span>${chunk}</span>`;
+                        chip.onclick = () => toggleSentenceStructureChunk(scrambledIdx);
+                        answerTray.appendChild(chip);
+                    });
+                }
+            }
+        }
+
+        function checkSentenceStructureAnswer() {
+            if (ssLocked) return;
+            const q = SENTENCE_STRUCTURE_QUESTIONS[ssCurrentIndex];
+            const card = document.getElementById('ssQuestionCard');
+            const feedbackBanner = document.getElementById('ssFeedbackBanner');
+
+            if (ssSelectedIndices.length < q.answer.length) {
+                playSFX('wrong');
+                speak("Please put all the word chunks in order first!");
+                feedbackBanner.innerText = `⚠️ Please place all ${q.answer.length} word chunks on the line first!`;
+                feedbackBanner.className = "text-sm md:text-base font-black text-amber-900 text-center bg-amber-100 px-5 py-1.5 rounded-full border border-amber-400";
+                card.classList.add('animate-shake');
+                setTimeout(() => card.classList.remove('animate-shake'), 500);
+                return;
+            }
+
+            let allCorrect = true;
+            ssSelectedIndices.forEach((scrambledIdx, orderPos) => {
+                const chosenWord = q.scrambled[scrambledIdx];
+                const chipEl = document.getElementById(`ss-tray-chip-${orderPos}`);
+                if (chosenWord === q.answer[orderPos]) {
+                    if (chipEl) {
+                        chipEl.className = "px-4 py-2 rounded-xl text-xl md:text-2xl font-black bg-emerald-500 text-white shadow-sm flex items-center gap-1.5";
+                    }
+                } else {
+                    allCorrect = false;
+                    if (chipEl) {
+                        chipEl.className = "px-4 py-2 rounded-xl text-xl md:text-2xl font-black bg-rose-500 text-white shadow-sm flex items-center gap-1.5";
+                    }
+                }
+            });
+
+            if (allCorrect) {
+                ssLocked = true;
+                if (!ssSolvedSet.has(q.id)) {
+                    ssSolvedSet.add(q.id);
+                    addScore(10);
+                }
+                updateSentenceStructureProgress();
+                playSFX('correct');
+                const praise = CORRECT_PRAISE[Math.floor(Math.random() * CORRECT_PRAISE.length)];
+                speak(`${praise} ${q.fullSentence}`);
+                createFloatingText(praise, true);
+                feedbackBanner.innerText = `🎉 Excellent! "${q.fullSentence}"`;
+                feedbackBanner.className = "text-sm md:text-base font-black text-emerald-900 text-center bg-emerald-100 px-5 py-1.5 rounded-full border border-emerald-400";
+                if (typeof confetti === 'function') confetti({ particleCount: 55, spread: 70, origin: { y: 0.6 } });
+
+                setTimeout(() => {
+                    if (ssSolvedSet.size >= SENTENCE_STRUCTURE_QUESTIONS.length) {
+                        showSummary("sentence builder star!", "you completed all 24 sentence structure puzzles!", "🧩");
+                    } else {
+                        nextSentenceStructureQuestion();
+                    }
+                }, 1650);
+            } else {
+                playSFX('wrong');
+                const msg = WRONG_PROMPT[Math.floor(Math.random() * WRONG_PROMPT.length)];
+                speak(msg);
+                createFloatingText(msg, false);
+                feedbackBanner.innerText = `💡 Red tiles are in the wrong spot! Start with "${q.answer[0]}" and end with "${q.answer[q.answer.length - 1]}".`;
+                feedbackBanner.className = "text-sm md:text-base font-black text-rose-900 text-center bg-rose-100 px-5 py-1.5 rounded-full border border-rose-400";
+                card.classList.add('animate-shake');
+                setTimeout(() => card.classList.remove('animate-shake'), 650);
+            }
+        }
+
+        /* =====================================================================
            6. CLASSIC SUPER MARIO PLATFORMER ENGINE ('🍄 super mario')
         ===================================================================== */
         let currentMarioLevel = 1;
@@ -3272,596 +3929,491 @@
                 const btn = document.getElementById(id);
                 if (!btn) return;
                 btn.onpointerdown = (e) => { e.preventDefault(); onDown(); };
-                btn.onpointerup = (e) => { e.preventDefault(); onUp(); };
-                btn.onpointerleave = (e) => { e.preventDefault(); onUp(); };
-                btn.onpointercancel = (e) => { e.preventDefault(); onUp(); };
+                btn.onpointerup = (e) => { e.preventDefault(); if (onUp) onUp(); };
+                btn.onpointerleave = (e) => { e.preventDefault(); if (onUp) onUp(); };
+                btn.onpointercancel = (e) => { e.preventDefault(); if (onUp) onUp(); };
             };
             bindTouch('btn-mario-left', () => { marioKeys.left = true; }, () => { marioKeys.left = false; });
             bindTouch('btn-mario-right', () => { marioKeys.right = true; }, () => { marioKeys.right = false; });
             bindTouch('btn-mario-run', () => { marioKeys.run = true; }, () => { marioKeys.run = false; });
-            bindTouch('btn-mario-fire', () => { shootMarioFireball(); }, () => {});
-            bindTouch('btn-mario-jump', () => { triggerMarioJump(); }, () => {});
+            bindTouch('btn-mario-jump', () => { triggerMarioJump(); }, null);
+            bindTouch('btn-mario-fire', () => { shootMarioFireball(); }, null);
         }
 
-        window.addEventListener('blur', () => {
-            marioKeys.left = false;
-            marioKeys.right = false;
-            marioKeys.run = false;
-        });
-
-        window.addEventListener('keydown', (e) => {
-            const focusModal = document.getElementById('flashcardFocusModal');
-            if (focusModal && !focusModal.classList.contains('hidden')) {
-                if (e.key === 'ArrowLeft') { e.preventDefault(); stepFocusCard(-1); }
-                else if (e.key === 'ArrowRight') { e.preventDefault(); stepFocusCard(1); }
-                else if (e.key === 'Escape') { e.preventDefault(); closeFlashcardModal(); }
-                return;
-            }
-
-            if (state.mode === 'mario') {
-                if (['ArrowLeft', 'a', 'A'].includes(e.key)) marioKeys.left = true;
-                if (['ArrowRight', 'd', 'D'].includes(e.key)) marioKeys.right = true;
-                if (e.key === 'Shift') marioKeys.run = true;
-                if (['ArrowUp', 'w', 'W', ' '].includes(e.key)) {
-                    if (e.key === ' ' || e.key === 'ArrowUp') e.preventDefault();
-                    triggerMarioJump();
-                }
-                if (['f', 'F', 'x', 'X'].includes(e.key)) shootMarioFireball();
-            } else if (state.mode === 'blank' && !state.isLocked && /^[a-zA-Z]$/.test(e.key)) {
-                const pressed = e.key.toLowerCase();
-                const matchingBtn = Array.from(document.querySelectorAll('#optionsGrid button')).find(b => b.dataset.letter === pressed);
-                if (matchingBtn) handleAnswer(pressed === state.currentBlankChar, matchingBtn);
-            }
-        });
-
-        window.addEventListener('keyup', (e) => {
-            if (state.mode === 'mario') {
-                if (['ArrowLeft', 'a', 'A'].includes(e.key)) marioKeys.left = false;
-                if (['ArrowRight', 'd', 'D'].includes(e.key)) marioKeys.right = false;
-                if (e.key === 'Shift') marioKeys.run = false;
-            }
-        });
-
-        function marioLoop() {
-            if (!marioGameRunning) return;
-            marioFrameTick++;
-            updateMarioPhysics();
-            renderMarioScene();
-            marioAnimId = requestAnimationFrame(marioLoop);
+        function aabbOverlap(a, b) {
+            return a.x < b.x + b.w && a.x + a.width > b.x && a.y < b.y + b.h && a.y + a.height > b.y;
         }
 
-        function respawnMarioAtCheckpoint() {
-            mario.x = mario.safeX;
-            mario.y = mario.safeY;
-            mario.vx = 0;
-            mario.vy = 0;
-            mario.carriedVx = 0;
-            mario.carriedVy = 0;
-            mario.invincibleTimer = 85;
-        }
-
-        function takeMarioHit() {
-            if (mario.invincibleTimer > 0 || mario.starPowerTimer > 0) return;
-
-            if (mario.state !== 'small') {
-                mario.state = 'small';
+        function applyMarioToolReward(tool, boxX, boxY) {
+            playSFX('powerup');
+            addScore(15);
+            if (tool === 'star') {
+                mario.starPowerTimer = 360;
+                updateMarioHUD();
+                spawnMarioParticles(boxX + 17, boxY, ['#facc15', '#38bdf8', '#f43f5e'], 14);
+                spawnMarioPopup(boxX, boxY - 12, '⭐ STAR POWER!', '#facc15');
+                speak("Rainbow Star Power!");
+            } else if (tool === 'fire') {
+                mario.state = 'fire';
                 updateMarioDimensions();
                 updateMarioHUD();
-                mario.invincibleTimer = 95;
-                playSFX('wrong');
-                spawnMarioParticles(mario.x + 15, mario.y + 20, ['#f97316', '#facc15', '#ffffff'], 10);
-                createFloatingText("ouch! be careful!", false);
+                spawnMarioParticles(boxX + 17, boxY, ['#f97316', '#ef4444', '#fde047'], 14);
+                spawnMarioPopup(boxX, boxY - 12, '🔥 FIRE FLOWER!', '#fb923c');
+                speak("Fire Mario!");
+            } else if (tool === 'life') {
+                mario.lives++;
+                updateMarioHUD();
+                spawnMarioParticles(boxX + 17, boxY, ['#22c55e', '#86efac', '#ffffff'], 14);
+                spawnMarioPopup(boxX, boxY - 12, '💚 1-UP LIFE!', '#4ade80');
+                speak("Extra Life!");
             } else {
-                mario.lives--;
+                if (mario.state === 'small') {
+                    mario.state = 'super';
+                    updateMarioDimensions();
+                }
+                updateMarioHUD();
+                spawnMarioParticles(boxX + 17, boxY, ['#ef4444', '#ffffff', '#facc15'], 14);
+                spawnMarioPopup(boxX, boxY - 12, '🍄 SUPER MUSHROOM!', '#f87171');
+                speak("Super Mario!");
+            }
+        }
+
+        function damageMario() {
+            if (mario.invincibleTimer > 0 || mario.starPowerTimer > 0) return;
+
+            if (mario.state === 'fire') {
+                mario.state = 'super';
+                mario.invincibleTimer = 85;
+                updateMarioDimensions();
                 updateMarioHUD();
                 playSFX('wrong');
+                spawnMarioParticles(mario.x + 14, mario.y + 20, ['#f97316', '#ffffff'], 10);
+                speak("Watch out!");
+            } else if (mario.state === 'super') {
+                mario.state = 'small';
+                mario.invincibleTimer = 85;
+                updateMarioDimensions();
+                updateMarioHUD();
+                playSFX('wrong');
+                spawnMarioParticles(mario.x + 14, mario.y + 18, ['#ef4444', '#ffffff'], 10);
+                speak("Be careful!");
+            } else {
+                mario.lives--;
+                playSFX('wrong');
+                updateMarioHUD();
                 if (mario.lives <= 0) {
                     stopMarioGame();
-                    showSummary("try again!", "out of lives! press play again to retry.", "🍄");
-                    mario.lives = 5;
-                    return;
+                    showSummary("try again!", "keep practicing your unit 2 words!", "🍄");
                 } else {
-                    createFloatingText("try again!", false);
-                    respawnMarioAtCheckpoint();
+                    mario.x = mario.safeX;
+                    mario.y = mario.safeY - 12;
+                    mario.vx = 0;
+                    mario.vy = 0;
+                    mario.invincibleTimer = 95;
+                    speak("Try again!");
                 }
             }
         }
 
         function updateMarioPhysics() {
-            if (mario.attackCooldown > 0) mario.attackCooldown--;
+            marioFrameTick++;
             if (mario.invincibleTimer > 0) mario.invincibleTimer--;
-            if (mario.jumpBufferTimer > 0) mario.jumpBufferTimer--;
-
             if (mario.starPowerTimer > 0) {
                 mario.starPowerTimer--;
                 if (mario.starPowerTimer === 0) updateMarioHUD();
             }
-
-            if (mario.grounded) {
-                mario.coyoteTimer = 8;
-                if (mario.jumpBufferTimer > 0) {
-                    mario.vy = mario.jumpPower;
-                    mario.grounded = false;
-                    mario.coyoteTimer = 0;
-                    mario.jumpBufferTimer = 0;
-                    playSFX('jump');
-                }
-            } else if (mario.coyoteTimer > 0) {
-                mario.coyoteTimer--;
-            }
-
-            for (let i = marioParticles.length - 1; i >= 0; i--) {
-                const pt = marioParticles[i];
-                pt.x += pt.vx;
-                pt.y += pt.vy;
-                pt.vy += 0.18;
-                pt.life--;
-                if (pt.life <= 0) marioParticles.splice(i, 1);
-            }
-            for (let i = marioPopups.length - 1; i >= 0; i--) {
-                const pop = marioPopups[i];
-                pop.y -= 0.9;
-                pop.life--;
-                if (pop.life <= 0) marioPopups.splice(i, 1);
-            }
+            if (mario.attackCooldown > 0) mario.attackCooldown--;
+            if (mario.jumpBufferTimer > 0) mario.jumpBufferTimer--;
 
             marioPlatforms.forEach(p => {
-                p.dx = 0;
-                p.dy = 0;
                 if (p.moving) {
+                    const prevX = p.x;
+                    const prevY = p.y;
                     if (p.axis === 'x') {
-                        p.dx = p.speed * p.dir;
-                        p.x += p.dx;
-                        if (p.x >= p.max || p.x <= p.min) p.dir *= -1;
+                        p.x += p.speed * p.dir;
+                        if (p.x >= p.max) { p.x = p.max; p.dir = -1; }
+                        else if (p.x <= p.min) { p.x = p.min; p.dir = 1; }
                     } else {
-                        p.dy = p.speed * p.dir;
-                        p.y += p.dy;
-                        if (p.y >= p.max || p.y <= p.min) p.dir *= -1;
+                        p.y += p.speed * p.dir;
+                        if (p.y >= p.max) { p.y = p.max; p.dir = -1; }
+                        else if (p.y <= p.min) { p.y = p.min; p.dir = 1; }
                     }
+                    p.dx = p.x - prevX;
+                    p.dy = p.y - prevY;
                 }
             });
 
-            if (mario.grounded && (mario.carriedVx !== 0 || mario.carriedVy !== 0)) {
-                mario.x += mario.carriedVx;
-                mario.y += mario.carriedVy;
-            }
+            mario.x += mario.carriedVx;
+            mario.y += mario.carriedVy;
             mario.carriedVx = 0;
             mario.carriedVy = 0;
 
-            const starBoost = mario.starPowerTimer > 0 ? 1.3 : 0;
-            const maxSpd = (marioKeys.run ? mario.maxRunSpeed : mario.maxWalkSpeed) + starBoost;
-
+            const maxSpd = marioKeys.run ? mario.maxRunSpeed : mario.maxWalkSpeed;
             if (marioKeys.left) {
                 mario.vx -= mario.accel;
                 if (mario.vx < -maxSpd) mario.vx = -maxSpd;
                 mario.facing = 'left';
-                mario.walkFrame += marioKeys.run ? 0.35 : 0.22;
             } else if (marioKeys.right) {
                 mario.vx += mario.accel;
                 if (mario.vx > maxSpd) mario.vx = maxSpd;
                 mario.facing = 'right';
-                mario.walkFrame += marioKeys.run ? 0.35 : 0.22;
             } else {
                 mario.vx *= mario.friction;
-                if (Math.abs(mario.vx) < 0.1) mario.vx = 0;
+                if (Math.abs(mario.vx) < 0.15) mario.vx = 0;
+            }
+
+            if (Math.abs(mario.vx) > 0.4 && mario.grounded) {
+                mario.walkFrame += Math.abs(mario.vx) * 0.08;
+            } else {
                 mario.walkFrame = 0;
             }
 
-            const prevX = mario.x;
-            const prevY = mario.y;
+            mario.x += mario.vx;
+            if (mario.x < 10) { mario.x = 10; mario.vx = 0; }
+
+            marioPipes.forEach(p => {
+                if (aabbOverlap(mario, p)) {
+                    if (mario.vx > 0) mario.x = p.x - mario.width;
+                    else if (mario.vx < 0) mario.x = p.x + p.w;
+                    mario.vx = 0;
+                }
+            });
 
             mario.vy += mario.gravity;
-            mario.x += mario.vx;
+            if (mario.vy > 13.5) mario.vy = 13.5;
             mario.y += mario.vy;
 
-            if (mario.x < 0) {
-                mario.x = 0;
-                mario.vx = 0;
-            }
-
-            if (mario.y > 365) {
-                mario.lives--;
-                updateMarioHUD();
-                playSFX('wrong');
-                if (mario.lives <= 0) {
-                    stopMarioGame();
-                    showSummary("try again!", "out of lives! press play again to retry.", "🍄");
-                    mario.lives = 5;
-                    return;
-                } else {
-                    createFloatingText("watch the gap!", false);
-                    respawnMarioAtCheckpoint();
-                    return;
-                }
-            }
-
+            const wasGrounded = mario.grounded;
             mario.grounded = false;
 
             marioPlatforms.forEach(p => {
-                const prevBottom = prevY + mario.height;
-                if (
-                    mario.x + mario.width > p.x + 2 &&
-                    mario.x < p.x + p.width - 2 &&
-                    mario.y + mario.height >= p.y &&
-                    prevBottom <= p.y + 14 &&
-                    mario.vy >= 0
-                ) {
-                    mario.grounded = true;
-                    mario.vy = 0;
-                    mario.y = p.y - mario.height;
-                    if (p.moving) {
-                        mario.carriedVx = p.dx || 0;
-                        mario.carriedVy = p.dy || 0;
-                    } else if (p.width >= 200 && mario.x > p.x + 24 && mario.x < p.x + p.width - 54) {
-                        mario.safeX = mario.x;
-                        mario.safeY = p.y - mario.height - 4;
+                if (mario.x + mario.width > p.x + 2 && mario.x < p.x + p.width - 2) {
+                    if (mario.vy >= 0 && mario.y + mario.height >= p.y && mario.y + mario.height - mario.vy <= p.y + 16) {
+                        mario.y = p.y - mario.height;
+                        mario.vy = 0;
+                        mario.grounded = true;
+                        if (p.moving) {
+                            mario.carriedVx = p.dx || 0;
+                            mario.carriedVy = p.dy || 0;
+                        } else if (p.width >= 150) {
+                            mario.safeX = Math.max(24, Math.min(mario.x, p.x + p.width - 42));
+                            mario.safeY = p.y - mario.height;
+                        }
                     }
                 }
             });
 
-            marioPipes.forEach(pipe => {
-                if (pipe.hasPlant) {
-                    if (pipe.plantPause > 0) {
-                        pipe.plantPause--;
-                    } else {
-                        const marioNearPipe = Math.abs((mario.x + mario.width / 2) - (pipe.x + pipe.w / 2)) < 46;
-                        if (marioNearPipe && pipe.plantOffset <= 2) {
-                            pipe.plantOffset = 0;
-                        } else {
-                            pipe.plantOffset += 0.45 * pipe.plantDir;
-                            if (pipe.plantOffset >= 24) {
-                                pipe.plantOffset = 24;
-                                pipe.plantDir = -1;
-                                pipe.plantPause = 45;
-                            } else if (pipe.plantOffset <= 0) {
-                                pipe.plantOffset = 0;
-                                pipe.plantDir = 1;
-                                pipe.plantPause = 55;
-                            }
-                        }
-                    }
-
-                    if (pipe.plantOffset > 6) {
-                        const plantTop = pipe.y - pipe.plantOffset;
-                        if (
-                            mario.x + mario.width > pipe.x + 10 &&
-                            mario.x < pipe.x + pipe.w - 10 &&
-                            mario.y + mario.height > plantTop + 3 &&
-                            mario.y < pipe.y
-                        ) {
-                            takeMarioHit();
-                        }
+            marioPipes.forEach(p => {
+                if (mario.x + mario.width > p.x + 2 && mario.x < p.x + p.w - 2) {
+                    if (mario.vy >= 0 && mario.y + mario.height >= p.y && mario.y + mario.height - mario.vy <= p.y + 14) {
+                        mario.y = p.y - mario.height;
+                        mario.vy = 0;
+                        mario.grounded = true;
                     }
                 }
+            });
 
-                if (
-                    mario.x + mario.width > pipe.x &&
-                    mario.x < pipe.x + pipe.w &&
-                    mario.y + mario.height > pipe.y &&
-                    mario.y < pipe.y + pipe.h
-                ) {
-                    const prevBottom = prevY + mario.height;
-                    if (mario.vy >= 0 && prevBottom <= pipe.y + 12) {
-                        mario.grounded = true;
-                        mario.vy = 0;
-                        mario.y = pipe.y - mario.height;
-                    } else if (prevX + mario.width <= pipe.x + 6) {
-                        mario.x = pipe.x - mario.width;
-                        mario.vx = 0;
-                    } else if (prevX >= pipe.x + pipe.w - 6) {
-                        mario.x = pipe.x + pipe.w;
-                        mario.vx = 0;
+            marioBlocks.forEach(b => {
+                if (b.bounceY < 0) b.bounceY += 1.2;
+                if (b.bounceY > 0) b.bounceY = 0;
+                if (!aabbOverlap(mario, b)) return;
+
+                const prevBottom = (mario.y - mario.vy) + mario.height;
+                const prevTop = (mario.y - mario.vy);
+
+                if (mario.vy >= 0 && prevBottom <= b.y + 10) {
+                    mario.y = b.y - mario.height;
+                    mario.vy = 0;
+                    mario.grounded = true;
+                } else if (mario.vy < 0 && prevTop >= b.y + b.h - 10) {
+                    mario.y = b.y + b.h;
+                    mario.vy = 2;
+                    b.bounceY = -7;
+
+                    if (b.kind === 'question' && !b.hit) {
+                        b.hit = true;
+                        triggerMarioQuestionBlock(b);
+                    } else if (b.kind === 'brick') {
+                        playSFX('coin');
+                        addScore(5);
+                        spawnMarioParticles(b.x + 17, b.y + 10, ['#ea580c', '#fed7aa'], 6);
+                    }
+                } else {
+                    if (mario.vx > 0) mario.x = b.x - mario.width;
+                    else if (mario.vx < 0) mario.x = b.x + b.w;
+                    mario.vx = 0;
+                }
+            });
+
+            marioToolBoxes.forEach(tb => {
+                if (tb.bounceY < 0) tb.bounceY += 1.2;
+                if (tb.bounceY > 0) tb.bounceY = 0;
+                if (!aabbOverlap(mario, tb)) return;
+
+                const prevBottom = (mario.y - mario.vy) + mario.height;
+                const prevTop = (mario.y - mario.vy);
+
+                if (mario.vy >= 0 && prevBottom <= tb.y + 10) {
+                    mario.y = tb.y - mario.height;
+                    mario.vy = 0;
+                    mario.grounded = true;
+                } else if (mario.vy < 0 && prevTop >= tb.y + tb.h - 10) {
+                    mario.y = tb.y + tb.h;
+                    mario.vy = 2;
+                    tb.bounceY = -8;
+                    if (!tb.hit) {
+                        tb.hit = true;
+                        applyMarioToolReward(tb.tool, tb.x, tb.y);
+                    } else {
+                        playSFX('coin');
+                    }
+                } else {
+                    if (mario.vx > 0) mario.x = tb.x - mario.width;
+                    else if (mario.vx < 0) mario.x = tb.x + tb.w;
+                    mario.vx = 0;
+                }
+            });
+
+            marioSprings.forEach(sp => {
+                if (sp.compress > 0) sp.compress -= 1;
+                if (aabbOverlap(mario, sp)) {
+                    mario.y = sp.y - mario.height;
+                    mario.vy = -17.8;
+                    mario.grounded = false;
+                    sp.compress = 8;
+                    playSFX('spring');
+                    spawnMarioParticles(sp.x + 15, sp.y, ['#f43f5e', '#facc15'], 8);
+                    spawnMarioPopup(sp.x, sp.y - 10, 'BOING!', '#f43f5e');
+                }
+            });
+
+            marioBumpers.forEach(bm => {
+                if (bm.pulse > 0) bm.pulse -= 1;
+                const mCx = mario.x + mario.width / 2;
+                const mCy = mario.y + mario.height / 2;
+                const dx = mCx - bm.x;
+                const dy = mCy - bm.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < bm.r + 16) {
+                    const nx = dx / (dist || 1);
+                    const ny = dy / (dist || 1);
+                    mario.vx = nx * 9.5;
+                    mario.vy = Math.min(ny * 11, -8.5);
+                    mario.grounded = false;
+                    bm.pulse = 8;
+                    playSFX('spring');
+                    addScore(10);
+                    spawnMarioParticles(bm.x, bm.y, ['#38bdf8', '#facc15', '#a855f7'], 8);
+                }
+            });
+
+            if (wasGrounded && !mario.grounded && mario.vy >= 0) {
+                mario.coyoteTimer = 8;
+            } else if (mario.coyoteTimer > 0) {
+                mario.coyoteTimer--;
+            }
+
+            if (mario.grounded && mario.jumpBufferTimer > 0) {
+                mario.vy = mario.jumpPower;
+                mario.grounded = false;
+                mario.jumpBufferTimer = 0;
+                playSFX('jump');
+            }
+
+            if (mario.y > 350) {
+                mario.state = 'small';
+                updateMarioDimensions();
+                damageMario();
+            }
+
+            marioCoins.forEach(c => {
+                if (!c.collected) {
+                    const dist = Math.hypot((mario.x + mario.width / 2) - c.x, (mario.y + mario.height / 2) - c.y);
+                    if (dist < 26) {
+                        c.collected = true;
+                        addScore(5);
+                        playSFX('coin');
+                        spawnMarioParticles(c.x, c.y, ['#facc15', '#fef08a'], 7);
+                    }
+                }
+            });
+
+            marioProjectiles.forEach((fp, idx) => {
+                fp.x += fp.vx;
+                fp.vy += 0.35;
+                fp.y += fp.vy;
+
+                marioPlatforms.forEach(p => {
+                    if (fp.x > p.x && fp.x < p.x + p.width && fp.y + 6 >= p.y && fp.y - 6 <= p.y + 10) {
+                        fp.y = p.y - 6;
+                        fp.vy = -5.5;
+                    }
+                });
+
+                marioEnemies.forEach(en => {
+                    if (en.alive && fp.x + 8 > en.x && fp.x - 8 < en.x + en.width && fp.y + 8 > en.y && fp.y - 8 < en.y + en.height) {
+                        en.alive = false;
+                        fp.dead = true;
+                        addScore(15);
+                        playSFX('coin');
+                        spawnMarioParticles(en.x + 14, en.y + 12, ['#f97316', '#facc15'], 10);
+                    }
+                });
+
+                if (fp.y > 340 || fp.x < 0 || fp.x > 4000) fp.dead = true;
+            });
+            marioProjectiles = marioProjectiles.filter(fp => !fp.dead);
+
+            marioPipes.forEach(p => {
+                if (!p.hasPlant) return;
+                if (p.plantPause > 0) {
+                    p.plantPause--;
+                } else {
+                    p.plantOffset += p.plantDir * 0.45;
+                    if (p.plantOffset >= 26) { p.plantOffset = 26; p.plantDir = -1; p.plantPause = 45; }
+                    else if (p.plantOffset <= 0) { p.plantOffset = 0; p.plantDir = 1; p.plantPause = 55; }
+                }
+                if (p.plantOffset > 8) {
+                    const plantBox = { x: p.x + 11, y: p.y - p.plantOffset, w: 24, h: p.plantOffset };
+                    if (aabbOverlap(mario, plantBox)) {
+                        if (mario.starPowerTimer > 0) {
+                            p.hasPlant = false;
+                            addScore(20);
+                            playSFX('coin');
+                            spawnMarioParticles(plantBox.x + 12, plantBox.y + 10, ['#ef4444', '#22c55e'], 12);
+                        } else {
+                            damageMario();
+                        }
                     }
                 }
             });
 
             marioSpikes.forEach(sp => {
-                if (
-                    mario.x + mario.width - 5 > sp.x &&
-                    mario.x + 5 < sp.x + sp.w &&
-                    mario.y + mario.height > sp.y + 3 &&
-                    mario.y < sp.y + sp.h
-                ) {
-                    if (mario.starPowerTimer <= 0) {
-                        mario.vy = -8.5;
-                        takeMarioHit();
-                    }
-                }
-            });
-
-            marioSpinners.forEach(sp => {
-                sp.angle += sp.speed;
-                if (mario.starPowerTimer > 0) return;
-                const mx = mario.x + mario.width / 2;
-                const my = mario.y + mario.height / 2;
-                for (let step = 1; step <= 4; step++) {
-                    const dist = (sp.length / 4) * step;
-                    const ox = sp.cx + Math.cos(sp.angle) * dist;
-                    const oy = sp.cy + Math.sin(sp.angle) * dist;
-                    if (Math.hypot(mx - ox, my - oy) < 16) {
-                        takeMarioHit();
-                        break;
-                    }
-                }
-            });
-
-            marioThwomps.forEach(tw => {
-                if (tw.state === 'idle') {
-                    if (Math.abs((mario.x + mario.width / 2) - (tw.x + tw.w / 2)) < 58 && mario.y > tw.y) {
-                        tw.state = 'dropping';
-                        tw.vy = 1.5;
-                    }
-                } else if (tw.state === 'dropping') {
-                    tw.vy = Math.min(8.5, tw.vy + 0.55);
-                    tw.y += tw.vy;
-                    if (tw.y >= tw.maxY) {
-                        tw.y = tw.maxY;
-                        tw.vy = 0;
-                        tw.state = 'resting';
-                        tw.timer = 45;
-                        spawnMarioParticles(tw.x + tw.w / 2, tw.y + tw.h, ['#94a3b8', '#cbd5e1'], 6);
-                    }
-                } else if (tw.state === 'resting') {
-                    tw.timer--;
-                    if (tw.timer <= 0) tw.state = 'rising';
-                } else if (tw.state === 'rising') {
-                    tw.y -= 1.6;
-                    if (tw.y <= tw.homeY) {
-                        tw.y = tw.homeY;
-                        tw.state = 'idle';
-                    }
-                }
-
-                if (
-                    mario.x + mario.width > tw.x &&
-                    mario.x < tw.x + tw.w &&
-                    mario.y + mario.height > tw.y &&
-                    mario.y < tw.y + tw.h
-                ) {
-                    const prevBottom = prevY + mario.height;
-                    if (prevBottom <= tw.y + 12 && mario.vy >= 0) {
-                        mario.grounded = true;
-                        mario.vy = 0;
-                        mario.y = tw.y - mario.height;
-                    } else if (tw.state === 'dropping' && prevY >= tw.y + tw.h - 14) {
-                        takeMarioHit();
-                    } else if (prevX + mario.width <= tw.x + 6) {
-                        mario.x = tw.x - mario.width;
-                        mario.vx = 0;
-                    } else if (prevX >= tw.x + tw.w - 6) {
-                        mario.x = tw.x + tw.w;
-                        mario.vx = 0;
+                const hitBox = { x: sp.x + 4, y: sp.y + 3, w: sp.w - 8, h: sp.h - 3 };
+                if (aabbOverlap(mario, hitBox)) {
+                    if (mario.starPowerTimer > 0) {
+                        spawnMarioParticles(sp.x + 20, sp.y, ['#facc15'], 4);
                     } else {
-                        takeMarioHit();
+                        damageMario();
                     }
                 }
             });
 
-            marioToolBoxes.forEach(tb => {
-                if (tb.bounceY < 0) {
-                    tb.bounceY += 1.2;
-                    if (tb.bounceY > 0) tb.bounceY = 0;
-                }
-                if (
-                    mario.x + mario.width > tb.x &&
-                    mario.x < tb.x + tb.w &&
-                    mario.y + mario.height > tb.y &&
-                    mario.y < tb.y + tb.h
-                ) {
-                    const prevBottom = prevY + mario.height;
-                    const prevTop = prevY;
-                    if (mario.vy >= 0 && prevBottom <= tb.y + 12) {
-                        mario.grounded = true;
-                        mario.vy = 0;
-                        mario.y = tb.y - mario.height;
-                    } else if (mario.vy < 0 && prevTop >= tb.y + tb.h - 12) {
-                        mario.y = tb.y + tb.h;
-                        mario.vy = 2;
-                        tb.bounceY = -8;
-                        if (!tb.hit) {
-                            tb.hit = true;
-                            playSFX('powerup');
-                            addScore(15);
-                            if (tb.tool === 'fire') {
-                                mario.state = 'fire';
-                                updateMarioDimensions();
-                                spawnMarioPopup(tb.x + 17, tb.y - 10, 'FIRE TOOL 🔥', '#f97316');
-                            } else if (tb.tool === 'star') {
-                                mario.starPowerTimer = 420;
-                                if (mario.state === 'small') mario.state = 'super';
-                                updateMarioDimensions();
-                                spawnMarioPopup(tb.x + 17, tb.y - 10, 'STAR TOOL ⭐', '#facc15');
-                            } else if (tb.tool === 'life') {
-                                mario.lives = Math.min(9, mario.lives + 1);
-                                spawnMarioPopup(tb.x + 17, tb.y - 10, '+1 LIFE ❤️', '#f43f5e');
-                            } else {
-                                if (mario.state === 'small') mario.state = 'super';
-                                updateMarioDimensions();
-                                spawnMarioPopup(tb.x + 17, tb.y - 10, 'SUPER TOOL 🍄', '#4ade80');
-                            }
-                            updateMarioHUD();
-                            spawnMarioParticles(tb.x + 17, tb.y, ['#facc15', '#38bdf8', '#4ade80', '#f43f5e'], 14);
-                        } else {
-                            playSFX('coin');
-                        }
-                    } else if (prevX + mario.width <= tb.x + 6) {
-                        mario.x = tb.x - mario.width;
-                        mario.vx = 0;
-                    } else if (prevX >= tb.x + tb.w - 6) {
-                        mario.x = tb.x + tb.w;
-                        mario.vx = 0;
+            marioSpinners.forEach(fn => {
+                fn.angle += fn.speed;
+                for (let k = 1; k <= 4; k++) {
+                    const r = (fn.length / 4) * k;
+                    const fx = fn.cx + Math.cos(fn.angle) * r;
+                    const fy = fn.cy + Math.sin(fn.angle) * r;
+                    const dist = Math.hypot((mario.x + mario.width / 2) - fx, (mario.y + mario.height / 2) - fy);
+                    if (dist < 15 && mario.starPowerTimer <= 0) {
+                        damageMario();
                     }
                 }
             });
 
-            marioBumpers.forEach(bmp => {
-                if (bmp.pulse > 0) bmp.pulse--;
-                const dx = (mario.x + mario.width / 2) - bmp.x;
-                const dy = (mario.y + mario.height / 2) - bmp.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist < bmp.r + 15) {
-                    const nx = dist > 0 ? dx / dist : 0;
-                    const ny = dist > 0 ? dy / dist : -1;
-                    mario.vx = nx * 8.2;
-                    mario.vy = Math.min(-11.2, ny * 12.2);
-                    mario.grounded = false;
-                    bmp.pulse = 12;
-                    playSFX('spring');
-                    addScore(5);
-                    spawnMarioPopup(bmp.x, bmp.y - 14, 'BOING! +5', '#f43f5e');
-                }
-            });
-
-            marioBlocks.forEach(b => {
-                if (b.bounceY < 0) {
-                    b.bounceY += 1.2;
-                    if (b.bounceY > 0) b.bounceY = 0;
-                }
-                if (
-                    mario.x + mario.width > b.x &&
-                    mario.x < b.x + b.w &&
-                    mario.y + mario.height > b.y &&
-                    mario.y < b.y + b.h
-                ) {
-                    const prevBottom = prevY + mario.height;
-                    const prevTop = prevY;
-
-                    if (mario.vy >= 0 && prevBottom <= b.y + 12) {
-                        mario.grounded = true;
-                        mario.vy = 0;
-                        mario.y = b.y - mario.height;
-                    } else if (mario.vy < 0 && prevTop >= b.y + b.h - 12) {
-                        mario.y = b.y + b.h;
-                        mario.vy = 2;
-                        b.bounceY = -7;
-
-                        if (b.kind === 'question' && !b.hit) {
-                            b.hit = true;
-                            playSFX('coin');
-                            openMarioQuestionModal(b);
-                        } else {
-                            playSFX('coin');
-                            spawnMarioParticles(b.x + b.w / 2, b.y, ['#fb923c', '#fed7aa'], 6);
-                        }
-                    } else if (prevX + mario.width <= b.x + 6) {
-                        mario.x = b.x - mario.width;
-                        mario.vx = 0;
-                    } else if (prevX >= b.x + b.w - 6) {
-                        mario.x = b.x + b.w;
-                        mario.vx = 0;
+            marioThwomps.forEach(th => {
+                if (th.state === 'idle') {
+                    if (Math.abs((mario.x + mario.width / 2) - (th.x + th.w / 2)) < 48 && mario.y > th.y) {
+                        th.state = 'slam';
+                        th.vy = 7.5;
+                    }
+                } else if (th.state === 'slam') {
+                    th.y += th.vy;
+                    if (th.y >= th.maxY) {
+                        th.y = th.maxY;
+                        th.state = 'wait';
+                        th.timer = 38;
+                        spawnMarioParticles(th.x + th.w / 2, th.y + th.h, ['#94a3b8', '#e2e8f0'], 8);
+                    }
+                } else if (th.state === 'wait') {
+                    th.timer--;
+                    if (th.timer <= 0) th.state = 'rise';
+                } else if (th.state === 'rise') {
+                    th.y -= 1.8;
+                    if (th.y <= th.homeY) {
+                        th.y = th.homeY;
+                        th.state = 'idle';
                     }
                 }
-            });
 
-            marioSprings.forEach(s => {
-                if (s.compress > 0) s.compress--;
-                if (
-                    mario.x + mario.width > s.x &&
-                    mario.x < s.x + s.w &&
-                    mario.y + mario.height >= s.y &&
-                    mario.y + mario.height <= s.y + s.h + 10 &&
-                    mario.vy >= 0
-                ) {
-                    s.compress = 12;
-                    mario.vy = -17.2;
-                    mario.grounded = false;
-                    playSFX('spring');
-                }
-            });
-
-            marioCoins.forEach(c => {
-                if (!c.collected && Math.abs((mario.x + mario.width / 2) - c.x) < 22 && Math.abs((mario.y + mario.height / 2) - c.y) < 24) {
-                    c.collected = true;
-                    addScore(5);
-                    playSFX('coin');
-                    spawnMarioPopup(c.x, c.y - 8, '+5', '#facc15');
+                if (aabbOverlap(mario, th)) {
+                    if (mario.starPowerTimer > 0) {
+                        addScore(20);
+                        th.state = 'rise';
+                    } else {
+                        damageMario();
+                    }
                 }
             });
 
             marioEnemies.forEach(en => {
                 if (!en.alive) return;
                 en.x += en.speed * en.dir;
-                if (en.x >= en.maxX) { en.x = en.maxX; en.dir = -1; }
-                else if (en.x <= en.minX) { en.x = en.minX; en.dir = 1; }
+                if (en.x <= en.minX) { en.x = en.minX; en.dir = 1; }
+                else if (en.x >= en.maxX) { en.x = en.maxX; en.dir = -1; }
 
                 if (en.kind === 'flyer') {
-                    en.y = en.baseY + Math.sin(marioFrameTick * 0.06 + en.phase) * 20;
+                    en.y = en.baseY + Math.sin(marioFrameTick * 0.06 + en.phase) * 24;
                 }
 
-                if (
-                    mario.x + mario.width > en.x &&
-                    mario.x < en.x + en.width &&
-                    mario.y + mario.height >= en.y &&
-                    mario.y < en.y + en.height
-                ) {
-                    const prevBottom = prevY + mario.height;
-                    if (mario.starPowerTimer > 0 || (mario.vy > 0 && prevBottom <= en.y + 15)) {
+                const enemyBox = { x: en.x, y: en.y, w: en.width, h: en.height };
+                if (aabbOverlap(mario, enemyBox)) {
+                    if (mario.starPowerTimer > 0) {
                         en.alive = false;
-                        if (mario.starPowerTimer <= 0) mario.vy = -10.5;
-                        addScore(10);
+                        addScore(20);
                         playSFX('coin');
-                        spawnMarioPopup(en.x, en.y - 8, '+10!', '#4ade80');
+                        spawnMarioParticles(en.x + 14, en.y + 12, ['#facc15', '#38bdf8', '#f43f5e'], 12);
                     } else {
-                        takeMarioHit();
+                        const marioBottom = mario.y + mario.height;
+                        if (mario.vy > 0 && marioBottom - mario.vy <= en.y + 14) {
+                            en.alive = false;
+                            mario.vy = -9.8;
+                            addScore(15);
+                            playSFX('coin');
+                            spawnMarioParticles(en.x + 14, en.y + 12, ['#b45309', '#fef3c7'], 10);
+                        } else {
+                            damageMario();
+                        }
                     }
                 }
             });
 
-            for (let i = marioProjectiles.length - 1; i >= 0; i--) {
-                const p = marioProjectiles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.36;
-                if (p.y >= 284) { p.y = 284; p.vy = -4.6; }
-                if (Math.abs(p.x - mario.x) > 650) { marioProjectiles.splice(i, 1); continue; }
-                for (let j = 0; j < marioEnemies.length; j++) {
-                    const en = marioEnemies[j];
-                    if (en.alive && Math.abs(p.x - (en.x + en.width / 2)) < 22 && Math.abs(p.y - (en.y + en.height / 2)) < 22) {
-                        marioProjectiles.splice(i, 1);
-                        en.alive = false;
-                        addScore(10);
-                        playSFX('coin');
-                        spawnMarioPopup(en.x, en.y - 8, '+10 🔥', '#f97316');
-                        break;
-                    }
-                }
-            }
+            marioParticles.forEach(pt => {
+                pt.x += pt.vx;
+                pt.y += pt.vy;
+                pt.vy += 0.18;
+                pt.life--;
+            });
+            marioParticles = marioParticles.filter(pt => pt.life > 0);
 
-            const castleDoorLimit = marioCastle.x + 36;
-            if (mario.x + mario.width > castleDoorLimit) {
-                mario.x = castleDoorLimit - mario.width;
-                mario.vx = 0;
-            }
+            marioPopups.forEach(pp => {
+                pp.y -= 0.7;
+                pp.life--;
+            });
+            marioPopups = marioPopups.filter(pp => pp.life > 0);
 
-            if (marioFlag.cleared && marioFlag.flagSlideY < marioFlag.height - 42) {
-                marioFlag.flagSlideY = Math.min(marioFlag.height - 42, marioFlag.flagSlideY + 4.5);
-            }
-
-            if (!marioFlag.cleared && mario.x + mario.width >= marioFlag.x - 6 && mario.y + mario.height >= marioFlag.y - 10) {
+            if (!marioFlag.cleared && mario.x + mario.width >= marioFlag.x) {
                 marioFlag.cleared = true;
-                marioFlag.flagSlideY = 6;
-                mario.vx = 0;
-                marioKeys.left = false;
-                marioKeys.right = false;
-                addScore(25);
+                marioGameRunning = false;
+                addScore(50);
                 playSFX('fanfare');
-                spawnMarioPopup(marioFlag.x, marioFlag.y, '+25 CLEAR!', '#4ade80');
-                if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 80, origin: { y: 0.55 } });
+                if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 95, origin: { y: 0.5 } });
+                speak("stage clear! great job!");
 
-                setTimeout(() => {
-                    if (!marioGameRunning) return;
-                    if (typeof currentMarioLevel === 'number' && currentMarioLevel < 5) {
-                        speak("level clear! next stage!");
-                        selectMarioLevel(currentMarioLevel + 1);
-                    } else {
-                        stopMarioGame();
-                        showSummary("stage clear!", "you conquered unit 2 super mario!", "🏰");
-                    }
-                }, 1350);
+                if (currentMarioLevel === 'endless') {
+                    setTimeout(() => initMarioGame('endless'), 1400);
+                } else if (currentMarioLevel < 5) {
+                    setTimeout(() => selectMarioLevel(currentMarioLevel + 1), 1500);
+                } else {
+                    setTimeout(() => {
+                        showSummary("world champion!", "you beat all 5 super mario stages!", "👑");
+                    }, 1100);
+                }
             }
         }
 
-        function openMarioQuestionModal(hitBlock = null) {
+        function triggerMarioQuestionBlock(block) {
             marioGameRunning = false;
             marioKeys.left = false;
             marioKeys.right = false;
@@ -3871,52 +4423,41 @@
             const targetWord = pool[Math.floor(Math.random() * pool.length)];
             const optionCount = state.difficulty + 1;
 
-            document.getElementById('marioModalSvg').innerHTML = SVG_GRAPHICS[targetWord] || SVG_GRAPHICS['plate'];
-            document.getElementById('marioModalListenBtn').onclick = () => speak(targetWord);
-
             let choices = [targetWord];
             const distractors = pool.filter(w => w !== targetWord).sort(() => Math.random() - 0.5);
             choices.push(...distractors.slice(0, optionCount - 1));
             choices.sort(() => Math.random() - 0.5);
 
+            document.getElementById('marioModalSvg').innerHTML = SVG_GRAPHICS[targetWord] || SVG_GRAPHICS['plate'];
+            document.getElementById('marioModalListenBtn').onclick = () => speak(targetWord);
+
             const optionsBox = document.getElementById('marioModalOptions');
             optionsBox.innerHTML = '';
-            let modalLocked = false;
 
             choices.forEach(choice => {
                 const btn = document.createElement('button');
-                btn.className = "w-full bg-slate-50 hover:bg-indigo-50 border-2 border-indigo-200 hover:border-indigo-500 text-slate-800 font-extrabold text-xl md:text-2xl py-3 px-4 rounded-2xl shadow-sm transition btn-bounce lowercase vocab-display text-center";
+                btn.className = "w-full bg-slate-50 hover:bg-indigo-50 border-2 border-indigo-200 hover:border-indigo-500 text-slate-800 font-extrabold text-xl md:text-2xl py-3 px-4 rounded-2xl shadow-sm transition btn-bounce lowercase";
                 btn.innerText = choice;
-
                 btn.onclick = () => {
-                    if (modalLocked) return;
                     if (choice === targetWord) {
-                        modalLocked = true;
-                        btn.classList.remove('bg-slate-50');
-                        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
-
-                        if (hitBlock && hitBlock.reward === 'star') {
-                            mario.starPowerTimer = 420;
-                            if (mario.state === 'small') mario.state = 'super';
+                        addScore(20);
+                        playSFX('powerup');
+                        if (block.reward === 'star') {
+                            mario.starPowerTimer = 360;
                         } else if (mario.state === 'small') {
                             mario.state = 'super';
-                        } else if (mario.state === 'super') {
+                        } else {
                             mario.state = 'fire';
                         }
                         updateMarioDimensions();
                         updateMarioHUD();
-
-                        addScore(15);
-                        playSFX('powerup');
+                        spawnMarioParticles(block.x + 17, block.y, ['#facc15', '#38bdf8', '#22c55e'], 14);
                         const praise = CORRECT_PRAISE[Math.floor(Math.random() * CORRECT_PRAISE.length)];
                         speak(`${praise} ${targetWord}`);
                         createFloatingText(praise, true);
-
-                        setTimeout(() => {
-                            document.getElementById('marioQuestionModal').classList.add('hidden');
-                            marioGameRunning = true;
-                            marioLoop();
-                        }, 900);
+                        document.getElementById('marioQuestionModal').classList.add('hidden');
+                        marioGameRunning = true;
+                        marioLoop();
                     } else {
                         playSFX('wrong');
                         const msg = WRONG_PROMPT[Math.floor(Math.random() * WRONG_PROMPT.length)];
@@ -3928,7 +4469,7 @@
                         setTimeout(() => {
                             card.classList.remove('animate-shake');
                             btn.classList.remove('bg-rose-500', 'text-white', 'border-rose-600');
-                        }, 600);
+                        }, 650);
                     }
                 };
                 optionsBox.appendChild(btn);
@@ -3937,392 +4478,446 @@
             document.getElementById('marioQuestionModal').classList.remove('hidden');
         }
 
-        function drawMarioSprite(ctx, x, y, width, height, facing, grounded, marioState, walkFrame, isStar) {
-            ctx.save();
-            ctx.translate(x + width / 2, y + height / 2);
-            if (facing === 'left') ctx.scale(-1, 1);
-
-            const scale = marioState === 'small' ? 0.84 : 1.16;
-            ctx.scale(scale, scale);
-
-            const rainbowColors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#a855f7'];
-            const starColor = rainbowColors[Math.floor(marioFrameTick / 4) % rainbowColors.length];
-
-            const isFire = marioState === 'fire';
-            const primaryRed = isStar ? starColor : (isFire ? '#ffffff' : '#dc2626');
-            const overallsColor = isStar ? '#facc15' : (isFire ? '#dc2626' : '#1d4ed8');
-
-            ctx.fillStyle = primaryRed;
-            ctx.fillRect(-12, -22, 24, 10);
-            ctx.fillRect(-2, -14, 18, 5);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(2, -16, 4.2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#dc2626';
-            ctx.font = '900 6.5px Lexend, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('M', 2, -13.8);
-
-            ctx.fillStyle = '#542610';
-            ctx.fillRect(-13, -12, 5, 9);
-            ctx.fillStyle = '#fed7aa';
-            ctx.fillRect(-8, -12, 20, 11);
-            ctx.fillRect(10, -8, 4, 4);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.ellipse(5, -8, 2.1, 3, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#2563eb';
-            ctx.beginPath();
-            ctx.ellipse(5.8, -8, 1.1, 2, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#3b1808';
-            ctx.fillRect(1, -4.5, 13, 4);
-
-            ctx.fillStyle = primaryRed;
-            ctx.fillRect(-11, -1, 22, 10);
-            ctx.fillStyle = overallsColor;
-            ctx.fillRect(-9, 3, 18, 13);
-            ctx.fillRect(-9, 0, 4, 4);
-            ctx.fillRect(5, 0, 4, 4);
-
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.arc(-4.5, 5.5, 1.7, 0, Math.PI * 2);
-            ctx.arc(4.5, 5.5, 1.7, 0, Math.PI * 2);
-            ctx.fill();
-
-            const armOffset = grounded ? Math.sin(walkFrame) * 3 : -4;
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(-11, 5 - armOffset, 3.2, 0, Math.PI * 2);
-            ctx.arc(11, 4 + armOffset, 3.2, 0, Math.PI * 2);
-            ctx.fill();
-
-            const footStride = grounded ? Math.sin(walkFrame) * 3.5 : 3;
-            ctx.fillStyle = '#78350f';
-            ctx.fillRect(-12 - footStride, 14, 10, 7);
-            ctx.fillRect(2 + footStride, 14, 11, 7);
-
-            ctx.restore();
-        }
-
-        function drawEnemySprite(ctx, en, tick) {
-            ctx.save();
-            ctx.translate(en.x + en.width / 2, en.y + en.height / 2);
-            const wobble = Math.sin(tick * 0.15) * 2;
-
-            if (en.kind === 'flyer') {
-                const wingFlap = Math.sin(tick * 0.25) * 5;
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.ellipse(-6, -10 + wingFlap * 0.4, 7, 11, -0.35, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.strokeStyle = '#94a3b8';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-
-                ctx.fillStyle = '#ef4444';
-                ctx.beginPath();
-                ctx.arc(0, 1, 12, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                ctx.fillStyle = '#facc15';
-                ctx.beginPath();
-                ctx.arc(en.dir > 0 ? 11 : -11, -5, 6, 0, Math.PI * 2);
-                ctx.fill();
-            } else {
-                ctx.fillStyle = '#92400e';
-                ctx.beginPath();
-                ctx.arc(0, -2, 13, Math.PI, 0);
-                ctx.lineTo(14, 4);
-                ctx.lineTo(-14, 4);
-                ctx.closePath();
-                ctx.fill();
-                ctx.fillStyle = '#fef3c7';
-                ctx.fillRect(-7, 4, 14, 6);
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(-7, -6, 5, 6);
-                ctx.fillRect(2, -6, 5, 6);
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(-5, -4, 2, 4);
-                ctx.fillRect(3, -4, 2, 4);
-                ctx.fillStyle = '#1e293b';
-                ctx.fillRect(-11, 8 + wobble * 0.5, 9, 5);
-                ctx.fillRect(2, 8 - wobble * 0.5, 9, 5);
-            }
-            ctx.restore();
-        }
-
-        function renderMarioScene() {
+        function drawMarioScene() {
+            if (!marioCtx || !marioCanvas) return;
+            const ctx = marioCtx;
+            const W = marioCanvas.width;
+            const H = marioCanvas.height;
             const theme = MARIO_LEVEL_THEMES[currentMarioLevel] || MARIO_LEVEL_THEMES[1];
-            marioCtx.clearRect(0, 0, marioCanvas.width, marioCanvas.height);
 
-            const skyGrad = marioCtx.createLinearGradient(0, 0, 0, marioCanvas.height);
+            let camX = mario.x - W * 0.34;
+            if (camX < 0) camX = 0;
+            if (camX > theme.width - W) camX = Math.max(0, theme.width - W);
+
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
             skyGrad.addColorStop(0, theme.skyTop);
             skyGrad.addColorStop(1, theme.skyBottom);
-            marioCtx.fillStyle = skyGrad;
-            marioCtx.fillRect(0, 0, marioCanvas.width, marioCanvas.height);
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, W, H);
 
-            const maxCameraX = Math.max(0, (marioCastle.x + 130) - marioCanvas.width);
-            const cameraX = Math.min(maxCameraX, Math.max(0, mario.x - 190));
-            marioCtx.save();
-            marioCtx.translate(-cameraX, 0);
-
-            marioCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-            for (let cx = 80; cx < theme.width; cx += 240) {
-                marioCtx.beginPath();
-                marioCtx.arc(cx, 56, 18, 0, Math.PI * 2);
-                marioCtx.arc(cx + 18, 50, 22, 0, Math.PI * 2);
-                marioCtx.arc(cx + 38, 56, 17, 0, Math.PI * 2);
-                marioCtx.fill();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+            for (let hx = 40; hx < theme.width; hx += 360) {
+                const screenHx = hx - camX * 0.45;
+                ctx.beginPath();
+                ctx.arc(screenHx + 80, 290, 95, Math.PI, 0);
+                ctx.fill();
             }
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            for (let cx = 60; cx < theme.width; cx += 280) {
+                const screenCx = cx - camX * 0.6;
+                ctx.beginPath();
+                ctx.arc(screenCx, 54, 18, 0, Math.PI * 2);
+                ctx.arc(screenCx + 20, 48, 22, 0, Math.PI * 2);
+                ctx.arc(screenCx + 42, 54, 18, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.save();
+            ctx.translate(-camX, 0);
 
             marioPlatforms.forEach(p => {
                 if (p.moving) {
-                    marioCtx.fillStyle = p.axis === 'x' ? '#38bdf8' : '#f59e0b';
-                    marioCtx.fillRect(p.x, p.y, p.width, p.height);
-                    marioCtx.strokeStyle = p.axis === 'x' ? '#0369a1' : '#78350f';
-                    marioCtx.lineWidth = 2;
-                    marioCtx.strokeRect(p.x, p.y, p.width, p.height);
+                    ctx.fillStyle = p.axis === 'x' ? '#0284c7' : '#d97706';
+                    ctx.fillRect(p.x, p.y, p.width, p.height);
+                    ctx.fillStyle = p.axis === 'x' ? '#7dd3fc' : '#fde047';
+                    ctx.fillRect(p.x + 4, p.y + 3, p.width - 8, 4);
                 } else {
-                    marioCtx.fillStyle = theme.groundBase;
-                    marioCtx.fillRect(p.x, p.y + 10, p.width, p.height - 10);
-                    marioCtx.fillStyle = theme.groundTop;
-                    marioCtx.fillRect(p.x, p.y, p.width, 12);
-                    marioCtx.strokeStyle = theme.accent;
-                    marioCtx.lineWidth = 2;
-                    marioCtx.strokeRect(p.x, p.y, p.width, p.height);
+                    ctx.fillStyle = theme.groundBase;
+                    ctx.fillRect(p.x, p.y, p.width, p.height);
+                    ctx.fillStyle = theme.groundTop;
+                    ctx.fillRect(p.x, p.y, p.width, 12);
+                    ctx.fillStyle = theme.accent;
+                    for (let gx = p.x + 8; gx < p.x + p.width - 8; gx += 24) {
+                        ctx.fillRect(gx, p.y + 12, 10, 5);
+                    }
                 }
             });
 
             marioSpikes.forEach(sp => {
+                ctx.fillStyle = '#e2e8f0';
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 1.5;
                 const count = 4;
                 const toothW = sp.w / count;
                 for (let i = 0; i < count; i++) {
                     const tx = sp.x + i * toothW;
-                    marioCtx.fillStyle = '#e2e8f0';
-                    marioCtx.beginPath();
-                    marioCtx.moveTo(tx, sp.y + sp.h);
-                    marioCtx.lineTo(tx + toothW / 2, sp.y);
-                    marioCtx.lineTo(tx + toothW, sp.y + sp.h);
-                    marioCtx.closePath();
-                    marioCtx.fill();
-                    marioCtx.strokeStyle = '#ef4444';
-                    marioCtx.lineWidth = 1.5;
-                    marioCtx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(tx, sp.y + sp.h);
+                    ctx.lineTo(tx + toothW / 2, sp.y);
+                    ctx.lineTo(tx + toothW, sp.y + sp.h);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
                 }
             });
 
-            marioPipes.forEach(pipe => {
-                if (pipe.hasPlant && pipe.plantOffset > 0) {
-                    const plantY = pipe.y - pipe.plantOffset;
-                    marioCtx.fillStyle = '#16a34a';
-                    marioCtx.fillRect(pipe.x + pipe.w / 2 - 3, plantY + 12, 6, pipe.plantOffset);
-                    marioCtx.fillStyle = '#ef4444';
-                    marioCtx.beginPath();
-                    marioCtx.arc(pipe.x + pipe.w / 2, plantY + 8, 11, 0, Math.PI * 2);
-                    marioCtx.fill();
-                    marioCtx.fillStyle = '#ffffff';
-                    marioCtx.beginPath();
-                    marioCtx.arc(pipe.x + pipe.w / 2 - 4, plantY + 5, 2.2, 0, Math.PI * 2);
-                    marioCtx.arc(pipe.x + pipe.w / 2 + 4, plantY + 5, 2.2, 0, Math.PI * 2);
-                    marioCtx.fill();
+            marioSprings.forEach(sp => {
+                const topY = sp.y + sp.compress;
+                ctx.fillStyle = '#475569';
+                ctx.fillRect(sp.x + 4, sp.y + sp.h - 5, sp.w - 8, 5);
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(sp.x + 8, sp.y + sp.h - 5);
+                ctx.lineTo(sp.x + sp.w - 8, topY + 6);
+                ctx.stroke();
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(sp.x, topY, sp.w, 6);
+            });
+
+            marioBumpers.forEach(bm => {
+                const radius = bm.r + (bm.pulse > 0 ? 4 : 0);
+                ctx.fillStyle = '#ec4899';
+                ctx.beginPath();
+                ctx.arc(bm.x, bm.y, radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Lexend, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('★', bm.x, bm.y + 4);
+            });
+
+            marioSpinners.forEach(fn => {
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(fn.cx - 8, fn.cy - 8, 16, 16);
+                for (let k = 1; k <= 4; k++) {
+                    const r = (fn.length / 4) * k;
+                    const fx = fn.cx + Math.cos(fn.angle) * r;
+                    const fy = fn.cy + Math.sin(fn.angle) * r;
+                    ctx.fillStyle = '#f97316';
+                    ctx.beginPath();
+                    ctx.arc(fx, fy, 7, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#fef08a';
+                    ctx.beginPath();
+                    ctx.arc(fx, fy, 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+
+            marioThwomps.forEach(th => {
+                ctx.fillStyle = '#475569';
+                ctx.fillRect(th.x, th.y, th.w, th.h);
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(th.x, th.y, th.w, th.h);
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(th.x + 7, th.y + 11, 7, 7);
+                ctx.fillRect(th.x + th.w - 14, th.y + 11, 7, 7);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(th.x + 8, th.y + 25, th.w - 16, 5);
+            });
+
+            marioPipes.forEach(p => {
+                if (p.hasPlant && p.plantOffset > 0) {
+                    const py = p.y - p.plantOffset;
+                    ctx.fillStyle = '#16a34a';
+                    ctx.fillRect(p.x + 20, py + 12, 6, p.plantOffset);
+                    ctx.fillStyle = '#dc2626';
+                    ctx.beginPath();
+                    ctx.arc(p.x + 23, py + 10, 11, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(p.x + 19, py + 7, 2.5, 0, Math.PI * 2);
+                    ctx.arc(p.x + 27, py + 7, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
                 }
 
-                marioCtx.fillStyle = '#16a34a';
-                marioCtx.fillRect(pipe.x + 3, pipe.y + 12, pipe.w - 6, pipe.h - 12);
-                marioCtx.strokeStyle = '#14532d';
-                marioCtx.lineWidth = 2;
-                marioCtx.strokeRect(pipe.x + 3, pipe.y + 12, pipe.w - 6, pipe.h - 12);
-                marioCtx.fillStyle = '#22c55e';
-                marioCtx.fillRect(pipe.x, pipe.y, pipe.w, 13);
-                marioCtx.strokeRect(pipe.x, pipe.y, pipe.w, 13);
-            });
-
-            marioSpinners.forEach(sp => {
-                marioCtx.fillStyle = '#475569';
-                marioCtx.fillRect(sp.cx - 8, sp.cy - 8, 16, 16);
-                for (let step = 1; step <= 4; step++) {
-                    const dist = (sp.length / 4) * step;
-                    const ox = sp.cx + Math.cos(sp.angle) * dist;
-                    const oy = sp.cy + Math.sin(sp.angle) * dist;
-                    marioCtx.fillStyle = '#f97316';
-                    marioCtx.beginPath();
-                    marioCtx.arc(ox, oy, 6, 0, Math.PI * 2);
-                    marioCtx.fill();
-                    marioCtx.fillStyle = '#fef08a';
-                    marioCtx.beginPath();
-                    marioCtx.arc(ox, oy, 3, 0, Math.PI * 2);
-                    marioCtx.fill();
-                }
-            });
-
-            marioThwomps.forEach(tw => {
-                marioCtx.fillStyle = '#475569';
-                marioCtx.fillRect(tw.x, tw.y, tw.w, tw.h);
-                marioCtx.strokeStyle = '#1e293b';
-                marioCtx.lineWidth = 2.5;
-                marioCtx.strokeRect(tw.x, tw.y, tw.w, tw.h);
-                marioCtx.fillStyle = '#ef4444';
-                marioCtx.fillRect(tw.x + 7, tw.y + 11, 7, 6);
-                marioCtx.fillRect(tw.x + 22, tw.y + 11, 7, 6);
-                marioCtx.fillStyle = '#f8fafc';
-                marioCtx.fillRect(tw.x + 9, tw.y + 25, 18, 5);
-            });
-
-            marioSprings.forEach(s => {
-                const offset = s.compress > 0 ? 6 : 0;
-                marioCtx.fillStyle = '#475569';
-                marioCtx.fillRect(s.x + 4, s.y + 6 + offset, s.w - 8, s.h - 6 - offset);
-                marioCtx.fillStyle = '#ef4444';
-                marioCtx.fillRect(s.x, s.y + offset, s.w, 6);
-            });
-
-            marioBumpers.forEach(bmp => {
-                const rad = bmp.r + (bmp.pulse > 0 ? 4 : 0);
-                marioCtx.fillStyle = bmp.pulse > 0 ? '#facc15' : '#f43f5e';
-                marioCtx.beginPath();
-                marioCtx.arc(bmp.x, bmp.y, rad, 0, Math.PI * 2);
-                marioCtx.fill();
-                marioCtx.strokeStyle = '#ffffff';
-                marioCtx.lineWidth = 2.5;
-                marioCtx.stroke();
-            });
-
-            marioToolBoxes.forEach(tb => {
-                const by = tb.y + (tb.bounceY || 0);
-                marioCtx.fillStyle = tb.hit ? '#94a3b8' : '#0284c7';
-                marioCtx.fillRect(tb.x, by, tb.w, tb.h);
-                marioCtx.strokeStyle = tb.hit ? '#475569' : '#e0f2fe';
-                marioCtx.lineWidth = 2.5;
-                marioCtx.strokeRect(tb.x, by, tb.w, tb.h);
-                if (!tb.hit) {
-                    const toolIcons = { fire: '🔥', star: '⭐', life: '❤️', super: '🍄' };
-                    marioCtx.font = 'bold 16px Lexend, sans-serif';
-                    marioCtx.textAlign = 'center';
-                    marioCtx.fillText(toolIcons[tb.tool] || '🧰', tb.x + tb.w / 2, by + 23);
-                }
+                ctx.fillStyle = '#16a34a';
+                ctx.fillRect(p.x + 4, p.y + 14, p.w - 8, p.h - 14);
+                ctx.fillStyle = '#22c55e';
+                ctx.fillRect(p.x, p.y, p.w, 14);
+                ctx.strokeStyle = '#14532d';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(p.x, p.y, p.w, 14);
+                ctx.strokeRect(p.x + 4, p.y + 14, p.w - 8, p.h - 14);
             });
 
             marioBlocks.forEach(b => {
-                const by = b.y + (b.bounceY || 0);
+                const by = b.y + b.bounceY;
                 if (b.kind === 'question') {
-                    marioCtx.fillStyle = b.hit ? '#94a3b8' : (b.reward === 'star' ? '#fde047' : '#f59e0b');
-                    marioCtx.fillRect(b.x, by, b.w, b.h);
-                    marioCtx.strokeStyle = b.hit ? '#475569' : '#78350f';
-                    marioCtx.lineWidth = 2.5;
-                    marioCtx.strokeRect(b.x, by, b.w, b.h);
-
-                    if (!b.hit) {
-                        marioCtx.fillStyle = b.reward === 'star' ? '#b45309' : '#ffffff';
-                        marioCtx.font = '900 18px Lexend, sans-serif';
-                        marioCtx.textAlign = 'center';
-                        marioCtx.fillText(b.reward === 'star' ? '★' : '?', b.x + b.w / 2, by + 24);
-                    }
+                    ctx.fillStyle = b.hit ? '#94a3b8' : (b.reward === 'star' ? '#fde047' : '#f59e0b');
+                    ctx.fillRect(b.x, by, b.w, b.h);
+                    ctx.strokeStyle = b.hit ? '#475569' : '#78350f';
+                    ctx.lineWidth = 2.5;
+                    ctx.strokeRect(b.x, by, b.w, b.h);
+                    ctx.fillStyle = b.hit ? '#475569' : '#ffffff';
+                    ctx.font = 'bold 20px Lexend, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(b.hit ? '•' : '?', b.x + b.w / 2, by + 24);
                 } else {
-                    marioCtx.fillStyle = '#c2410c';
-                    marioCtx.fillRect(b.x, by, b.w, b.h);
-                    marioCtx.strokeStyle = '#431407';
-                    marioCtx.lineWidth = 2;
-                    marioCtx.strokeRect(b.x, by, b.w, b.h);
+                    ctx.fillStyle = '#b45309';
+                    ctx.fillRect(b.x, by, b.w, b.h);
+                    ctx.strokeStyle = '#451a03';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(b.x, by, b.w, b.h);
+                    ctx.beginPath();
+                    ctx.moveTo(b.x, by + b.h / 2);
+                    ctx.lineTo(b.x + b.w, by + b.h / 2);
+                    ctx.stroke();
                 }
+            });
+
+            marioToolBoxes.forEach(tb => {
+                const by = tb.y + tb.bounceY;
+                ctx.fillStyle = tb.hit ? '#94a3b8' : '#0284c7';
+                ctx.fillRect(tb.x, by, tb.w, tb.h);
+                ctx.strokeStyle = tb.hit ? '#475569' : '#bae6fd';
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(tb.x, by, tb.w, tb.h);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 17px Lexend, sans-serif';
+                ctx.textAlign = 'center';
+                const iconMap = { fire: '🔥', star: '⭐', life: '💚', super: '🍄' };
+                ctx.fillText(tb.hit ? '✓' : (iconMap[tb.tool] || '🧰'), tb.x + tb.w / 2, by + 23);
             });
 
             marioCoins.forEach(c => {
-                if (!c.collected) {
-                    const pulse = Math.sin(marioFrameTick * 0.1 + c.x) * 2;
-                    marioCtx.fillStyle = '#facc15';
-                    marioCtx.beginPath();
-                    marioCtx.ellipse(c.x, c.y, Math.max(4, 8 + pulse * 0.4), 10, 0, 0, Math.PI * 2);
-                    marioCtx.fill();
-                    marioCtx.strokeStyle = '#ca8a04';
-                    marioCtx.lineWidth = 2;
-                    marioCtx.stroke();
-                }
+                if (c.collected) return;
+                const bob = Math.sin(marioFrameTick * 0.1 + c.x) * 3;
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.ellipse(c.x, c.y + bob, 8, 11, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#ca8a04';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            });
+
+            marioProjectiles.forEach(fp => {
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.arc(fp.x, fp.y, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(fp.x, fp.y, 3, 0, Math.PI * 2);
+                ctx.fill();
             });
 
             marioEnemies.forEach(en => {
-                if (en.alive) drawEnemySprite(marioCtx, en, marioFrameTick);
+                if (!en.alive) return;
+                if (en.kind === 'flyer') {
+                    const wingFlap = Math.sin(marioFrameTick * 0.25) * 6;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.ellipse(en.x + 6, en.y + 4 + wingFlap, 8, 5, -0.4, 0, Math.PI * 2);
+                    ctx.ellipse(en.x + en.width - 6, en.y + 4 + wingFlap, 8, 5, 0.4, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#7c3aed';
+                    ctx.beginPath();
+                    ctx.arc(en.x + en.width / 2, en.y + 13, 13, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#fde047';
+                    ctx.fillRect(en.x + 7, en.y + 10, 4, 5);
+                    ctx.fillRect(en.x + 17, en.y + 10, 4, 5);
+                } else {
+                    ctx.fillStyle = '#78350f';
+                    ctx.beginPath();
+                    ctx.arc(en.x + en.width / 2, en.y + 12, 14, Math.PI, 0);
+                    ctx.fill();
+                    ctx.fillStyle = '#fde68a';
+                    ctx.fillRect(en.x + 6, en.y + 12, en.width - 12, 10);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(en.x + 8, en.y + 13, 3, 5);
+                    ctx.fillRect(en.x + 17, en.y + 13, 3, 5);
+                    ctx.fillRect(en.x + 4, en.y + 22, 8, 4);
+                    ctx.fillRect(en.x + 16, en.y + 22, 8, 4);
+                }
             });
 
-            marioProjectiles.forEach(p => {
-                marioCtx.fillStyle = '#f97316';
-                marioCtx.beginPath();
-                marioCtx.arc(p.x, p.y, 6, 0, Math.PI * 2);
-                marioCtx.fill();
-                marioCtx.fillStyle = '#fef08a';
-                marioCtx.beginPath();
-                marioCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-                marioCtx.fill();
-            });
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(marioFlag.x + 6, marioFlag.y, 6, marioFlag.height);
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.arc(marioFlag.x + 9, marioFlag.y, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#10b981';
+            ctx.beginPath();
+            ctx.moveTo(marioFlag.x + 12, marioFlag.y + 10);
+            ctx.lineTo(marioFlag.x + 56, marioFlag.y + 26);
+            ctx.lineTo(marioFlag.x + 12, marioFlag.y + 42);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(marioCastle.x, marioCastle.y, 84, 95);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(marioCastle.x + 16, marioCastle.y - 26, 52, 26);
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(marioCastle.x + 42, marioCastle.y + 95, 18, Math.PI, 0);
+            ctx.fill();
 
             marioParticles.forEach(pt => {
-                marioCtx.fillStyle = pt.color;
-                marioCtx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+                ctx.fillStyle = pt.color;
+                ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
             });
 
-            marioPopups.forEach(pop => {
-                marioCtx.fillStyle = pop.color;
-                marioCtx.font = '900 15px Lexend, sans-serif';
-                marioCtx.textAlign = 'center';
-                marioCtx.fillText(pop.text, pop.x, pop.y);
+            marioPopups.forEach(pp => {
+                ctx.fillStyle = pp.color;
+                ctx.font = '900 13px Lexend, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(pp.text, pp.x + 16, pp.y);
             });
 
-            marioCtx.fillStyle = '#f8fafc';
-            marioCtx.fillRect(marioFlag.x, marioFlag.y, 6, marioFlag.height);
-            marioCtx.fillStyle = '#facc15';
-            marioCtx.beginPath();
-            marioCtx.arc(marioFlag.x + 3, marioFlag.y, 8, 0, Math.PI * 2);
-            marioCtx.fill();
-            const currentFlagY = marioFlag.y + 8 + (marioFlag.flagSlideY || 0);
-            marioCtx.fillStyle = marioFlag.cleared ? '#22c55e' : '#ef4444';
-            marioCtx.beginPath();
-            marioCtx.moveTo(marioFlag.x + 6, currentFlagY);
-            marioCtx.lineTo(marioFlag.x + 48, currentFlagY + 16);
-            marioCtx.lineTo(marioFlag.x + 6, currentFlagY + 32);
-            marioCtx.fill();
+            if (mario.invincibleTimer === 0 || Math.floor(mario.invincibleTimer / 5) % 2 === 0) {
+                const mx = mario.x;
+                const my = mario.y;
+                const mw = mario.width;
+                const mh = mario.height;
 
-            marioCtx.fillStyle = '#94a3b8';
-            marioCtx.fillRect(marioCastle.x, marioCastle.y, 88, 95);
-            marioCtx.fillRect(marioCastle.x + 14, marioCastle.y - 24, 60, 24);
-            marioCtx.fillStyle = '#1e293b';
-            marioCtx.beginPath();
-            marioCtx.arc(marioCastle.x + 44, marioCastle.y + 95, 18, Math.PI, 0);
-            marioCtx.fill();
+                if (mario.starPowerTimer > 0) {
+                    const rainbow = ['#facc15', '#38bdf8', '#f43f5e', '#4ade80'];
+                    ctx.strokeStyle = rainbow[Math.floor(marioFrameTick / 3) % rainbow.length];
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(mx - 3, my - 3, mw + 6, mh + 6);
+                }
 
-            if (mario.invincibleTimer === 0 || Math.floor(mario.invincibleTimer / 4) % 2 === 0) {
-                drawMarioSprite(
-                    marioCtx,
-                    mario.x,
-                    mario.y,
-                    mario.width,
-                    mario.height,
-                    mario.facing,
-                    mario.grounded,
-                    mario.state,
-                    mario.walkFrame,
-                    mario.starPowerTimer > 0
-                );
+                const shirtColor = mario.state === 'fire' ? '#ffffff' : '#ef4444';
+                const overallColor = mario.state === 'fire' ? '#ef4444' : '#2563eb';
+
+                ctx.fillStyle = shirtColor;
+                ctx.fillRect(mx + 2, my, mw - 4, 7);
+                ctx.fillStyle = '#fed7aa';
+                ctx.fillRect(mx + 4, my + 7, mw - 8, 11);
+                ctx.fillStyle = '#0f172a';
+                const eyeX = mario.facing === 'right' ? mx + mw - 9 : mx + 6;
+                ctx.fillRect(eyeX, my + 9, 3, 4);
+
+                ctx.fillStyle = shirtColor;
+                ctx.fillRect(mx + 3, my + 18, mw - 6, mh - 24);
+                ctx.fillStyle = overallColor;
+                ctx.fillRect(mx + 5, my + 22, mw - 10, mh - 26);
+
+                const stride = Math.sin(mario.walkFrame) * 3;
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(mx + 3 + stride, my + mh - 6, 9, 6);
+                ctx.fillRect(mx + mw - 12 - stride, my + mh - 6, 9, 6);
             }
 
-            marioCtx.restore();
+            ctx.restore();
+
+            const pct = Math.min(100, Math.round((mario.x / marioFlag.x) * 100));
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+            ctx.fillRect(14, 12, 175, 26);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 13px Lexend, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(`${theme.name} • Goal: ${pct}%`, 22, 29);
+        }
+
+        function marioLoop() {
+            if (!marioGameRunning) return;
+            updateMarioPhysics();
+            drawMarioScene();
+            marioAnimId = requestAnimationFrame(marioLoop);
         }
 
         /* =====================================================================
-           7. INITIALIZE APPLICATION ON PAGE LOAD
+           7. KEYBOARD NAVIGATION SUPPORT
         ===================================================================== */
-        window.addEventListener('DOMContentLoaded', () => {
-            changeCategory('tableware');
-            changeMode('blank');
+        document.addEventListener('keydown', (e) => {
+            if (state.mode === 'flashcards') {
+                const focusModal = document.getElementById('flashcardFocusModal');
+                if (focusModal && !focusModal.classList.contains('hidden')) {
+                    if (e.key === 'Escape') {
+                        closeFlashcardModal();
+                    } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        stepFocusCard(-1);
+                    } else if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        stepFocusCard(1);
+                    } else if (e.key === ' ' || e.key === 'Enter') {
+                        e.preventDefault();
+                        speakFocusWord();
+                    }
+                }
+                return;
+            }
+
+            if (state.mode === 'mario') {
+                if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') marioKeys.left = true;
+                if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') marioKeys.right = true;
+                if (e.key === 'Shift') marioKeys.run = true;
+                if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+                    e.preventDefault();
+                    triggerMarioJump();
+                }
+                if (e.key === 'f' || e.key === 'F') {
+                    shootMarioFireball();
+                }
+                return;
+            }
+
+            if (state.mode === 'capspunc' && !document.getElementById('cpGameView').classList.contains('hidden')) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkCapsPuncAnswer();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    prevCapsPuncQuestion();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    nextCapsPuncQuestion();
+                }
+                return;
+            }
+
+            if (state.mode === 'sentencestructure' && !document.getElementById('ssGameView').classList.contains('hidden')) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkSentenceStructureAnswer();
+                } else if (e.key === 'Backspace') {
+                    if (!ssLocked && ssSelectedIndices.length > 0) {
+                        e.preventDefault();
+                        ssSelectedIndices.pop();
+                        renderSentenceStructureQuestion();
+                    }
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    prevSentenceStructureQuestion();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    nextSentenceStructureQuestion();
+                }
+                return;
+            }
+
+            if (state.isLocked || !document.getElementById('summaryModal').classList.contains('hidden')) return;
+
+            if (state.mode === 'blank') {
+                const key = e.key.toLowerCase();
+                if (key.length === 1 && key >= 'a' && key <= 'z') {
+                    const buttons = document.querySelectorAll('#optionsGrid button');
+                    buttons.forEach(btn => {
+                        if (btn.dataset.letter === key) btn.click();
+                    });
+                }
+            }
         });
+
+        document.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') marioKeys.left = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') marioKeys.right = false;
+            if (e.key === 'Shift') marioKeys.run = false;
+        });
+
+        /* =====================================================================
+           8. INITIAL BOOTSTRAP ON WINDOW LOAD
+        ===================================================================== */
+        window.onload = function () {
+            updateTopBarUI();
+            restartGame();
+        };
     </script>
 </body>
 </html>
